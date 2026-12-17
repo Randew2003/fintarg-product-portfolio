@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
-  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO,
+  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO, APP_SCREEN_SLOTS,
 } from './portfolioData';
 import { PortfolioProvider, useBrand, useKind, useSection, useShotSrcs } from './adminTools';
 
@@ -90,7 +90,11 @@ function Placeholder({ label, className = '' }) {
 
 // Tries each src in order, then falls back to a labelled placeholder.
 function Img({ srcs, label, className = '' }) {
-  const list = [].concat(srcs);
+  const list = [].concat(srcs).filter(Boolean);
+  return <ImageWithFallback key={JSON.stringify(list)} list={list} label={label} className={className} />;
+}
+
+function ImageWithFallback({ list, label, className }) {
   const [i, setI] = useState(0);
   if (i >= list.length) return <Placeholder label={label} className={className} />;
   return <img src={list[i]} alt={label} loading="lazy" onError={() => setI(i + 1)} className={`${className.includes('object-contain') ? '' : 'object-cover'} ${className}`} />;
@@ -115,7 +119,7 @@ function Laptop({ shot, label }) {
   return (
     <div className="mx-auto w-full max-w-2xl">
       <div className="rounded-t-2xl border-[10px] border-b-[14px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30">
-        <Img key={shot + 'pc'} srcs={srcs} label={label} className="block aspect-[16/10] w-full rounded-md" />
+        <Img key={shot + 'pc'} srcs={srcs} label={label} className="block aspect-[16/10] w-full rounded-md object-contain" />
       </div>
       <div className="mx-auto h-3 w-[108%] -translate-x-[3.7%] rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-400" />
     </div>
@@ -135,7 +139,7 @@ function Phone({ shot, label, className = 'w-52' }) {
   const srcs = useShotSrcs(shot, 'mobile');
   return (
     <div className={`relative mx-auto rounded-[2.2rem] border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-blue-900/30 ${className}`}>
-      <Img key={shot + 'mobile'} srcs={srcs} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem]" />
+      <Img key={shot + 'mobile'} srcs={srcs} label={label} className="block aspect-[9/19] w-full rounded-[1.6rem] object-contain" />
     </div>
   );
 }
@@ -733,9 +737,14 @@ function Gallery() {
   const [filter, setFilter] = useState('all');
   const [zoom, setZoom] = useState(null);
   const added = useKind('gallery');
+  const screens = useKind('screen');
   const all = added.length
     ? added.map((g) => ({ file: g.id, label: g.title, type: g.galleryType, src: g.imageUrl }))
-    : GALLERY.map((g) => ({ ...g, src: `/portfolio/gallery/${g.file}` }));
+    : GALLERY.map((g) => {
+      const shot = g.file === 'fintarg-welcome.png' ? 'fintarg-sign-in' : g.file.replace(/\.png$/, '');
+      const screen = screens.find((item) => item.title === shot && item.device === 'pc');
+      return { ...g, src: screen?.imageUrl || `/portfolio/gallery/${g.file}` };
+    });
   const items = all.filter((g) => filter === 'all' || g.type === filter);
 
   useEffect(() => {
@@ -948,7 +957,18 @@ function Stack() {
 function About() {
   const BRAND = useBrand();
   const about = useSection('about', RAXWO);
-  const websites = about.websites.map((w, i) => ({ ...w, images: w.images ?? RAXWO.websites[i]?.images ?? [] }));
+  const screens = useKind('screen');
+  const websites = about.websites.map((w, i) => {
+    const images = w.images ?? RAXWO.websites[i]?.images ?? [];
+    const official = w.name === RAXWO.websites[0].name && w.url === RAXWO.websites[0].url;
+    const sources = images.map((image, index) => {
+      const local = `/portfolio/raxwo/${image}`;
+      const [shot, device] = official ? (APP_SCREEN_SLOTS[index] ?? []) : [];
+      const screen = screens.find((item) => item.title === shot && item.device === device);
+      return [screen?.imageUrl, local].filter(Boolean);
+    });
+    return { ...w, sources };
+  });
   return (
     <section data-section="about" className={`${WRAP} py-16 md:py-24`}>
       <SectionTitle id="about" kicker="About us" title={`About ${BRAND.company}`} sub={about.about} />
@@ -973,11 +993,11 @@ function About() {
               </div>
               <div className="overflow-hidden rounded-xl border border-blue-100">
                 <div className="flex gap-1.5 bg-blue-50 px-3 py-2"><span className="h-2.5 w-2.5 rounded-full bg-red-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
-                <Img srcs={`/portfolio/raxwo/${w.images[0]}`} label={`${w.name} — home`} className="aspect-[16/9] w-full" />
+                <Img srcs={w.sources[0]} label={`${w.name} — home`} className="aspect-[16/9] w-full object-contain" />
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                {w.images.slice(1).map((img) => (
-                  <Img key={img} srcs={`/portfolio/raxwo/${img}`} label={w.name} className="aspect-[16/10] w-full rounded-xl border border-blue-100" />
+                {w.sources.slice(1).map((sources) => (
+                  <Img key={sources.at(-1)} srcs={sources} label={w.name} className="aspect-[16/10] w-full rounded-xl border border-blue-100 object-contain" />
                 ))}
               </div>
             </Card>

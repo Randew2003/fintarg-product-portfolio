@@ -66,6 +66,11 @@ export const WHY_US = [
 export const GALLERY = [
  {file:'fintarg-welcome.png',type:'system',label:'Welcome / Sign In'},{file:'fintarg-dashboard.png',type:'system',label:'Financial Dashboard'},{file:'fintarg-accounts.png',type:'system',label:'Accounts & Cards'},{file:'fintarg-history.png',type:'system',label:'History Ledger'},{file:'fintarg-analysis.png',type:'system',label:'Financial Analysis'},{file:'fintarg-business.png',type:'shop',label:'Business Workspace'},{file:'fintarg-medical.png',type:'shop',label:'Medical Vault'},{file:'fintarg-settings.png',type:'shop',label:'Settings & Account Management'},
 ];
+export const APP_SCREEN_SLOTS = [
+ ['fintarg-sign-in','pc'],
+ ['fintarg-create-account','pc'],
+ ['fintarg-create-account','tab'],
+];
 export const STACK = [
  {group:'Frontend',items:[['⚛','React 19'],['▲','Next.js 15'],['TS','TypeScript'],['◈','Tailwind CSS 4']]},{group:'Backend',items:[['⬢','Node.js'],['EX','Express.js'],['●','MongoDB'],['M','Mongoose']]},{group:'Services & Security',items:[['◆','JWT Auth'],['Z','Zod'],['H','Helmet'],['P','Pino']]},{group:'Hosting & Development',items:[['▲','Vercel'],['P','Playwright'],['V','Vitest'],['↔','REST API']]},
 ];
