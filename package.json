@@ -1,0 +1,27 @@
+{
+  "name": "fintarg-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "node server.js",
+    "build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "seed": "node backend/scripts/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jose": "^5.10.0",
+    "mongoose": "^8.24.8",
+    "multer": "^2.5.0",
+    "zod": "^3.25.76"
+  }
+}

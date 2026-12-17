@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Mobixa Portfolio authors and/or Raxwo (Pvt) Ltd (rights holder to be confirmed). All rights reserved. Proprietary and confidential. See the LICENSE file in the project root. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F1D32" />
+    <meta name="description" content="Fintarg is Sri Lanka's modern Personal & Business Finance OS for cashflow, goals, salary, and business financial management." />
+    <meta property="og:title" content="Fintarg — Personal & Business Finance OS" />
+    <meta property="og:description" content="Take total control of your month with one connected financial workspace." />
+    <meta property="og:image" content="/brand/fintarg-app-icon.png" />
+    <link rel="icon" type="image/png" href="/brand/fintarg-app-icon.png" />
+    <title>Fintarg — Personal & Business Finance OS | Raxwo (Pvt) Ltd</title>
+    <script>
+      // Runs before paint to avoid a theme flash: saved choice, else the OS setting.
+      try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="dark";document.documentElement.classList.add(t)}catch(e){document.documentElement.classList.add("dark")}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

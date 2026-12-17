@@ -1,0 +1,102 @@
+/**
+ * Copyright (c) 2026 Mobixa Portfolio authors and/or Raxwo (Pvt) Ltd (rights holder to be confirmed). All rights reserved.
+ * Proprietary and confidential. Copying, modification, redistribution and commercial use
+ * are prohibited without prior written permission. See the LICENSE file in the project root.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme palette as RGB channels; html.light overrides. Default (no class) is dark. */
+  :root {
+    --ink-950: 2 6 23; --ink-900: 8 14 30; --ink-800: 15 23 42; --ink-700: 30 41 59; --ink-600: 51 65 85;
+    --mist-100: 248 250 252; --mist-200: 203 213 225; --mist-400: 148 163 184; --brand-soft: 96 165 250;
+    color-scheme: dark;
+  }
+  html.light {
+    --ink-950: 248 250 252; --ink-900: 255 255 255; --ink-800: 241 245 249; --ink-700: 226 232 240; --ink-600: 203 213 225;
+    --mist-100: 15 23 42; --mist-200: 51 65 85; --mist-400: 100 116 139; --brand-soft: 29 78 216;
+    color-scheme: light;
+  }
+  .mobixa-page {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+    @apply bg-ink-950 font-sans text-mist-100 antialiased;
+  }
+  ::selection {
+    background: #2563eb;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-brand-soft;
+  }
+  .eyebrow::before {
+    content: "// ";
+    opacity: 0.6;
+  }
+  .h-section {
+    @apply text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand px-7 font-semibold text-white shadow-[0_0_24px_-4px_rgba(59,130,246,0.55)] transition hover:bg-brand-soft hover:shadow-[0_0_34px_-2px_rgba(59,130,246,0.75)];
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-ink-600 px-7 font-medium text-mist-100 transition hover:border-brand hover:text-brand-soft;
+  }
+  /* Glass card used across the portfolio */
+  .glass {
+    @apply rounded-2xl border border-ink-700 bg-mist-100/[0.03] backdrop-blur transition-colors;
+  }
+  .glass:hover {
+    @apply border-brand/50;
+  }
+  .grid-bg {
+    background-image: linear-gradient(rgb(var(--ink-700) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink-700) / 0.5) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+  }
+  /* Admin design system: slate neutrals, one blue, 10px controls */
+  .field {
+    @apply h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/15 disabled:cursor-not-allowed disabled:bg-slate-100;
+  }
+  textarea.field {
+    @apply h-auto py-2.5;
+  }
+  select.field {
+    @apply pr-8;
+  }
+  .btn-admin {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-admin-ghost {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-admin-danger {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-red-200 bg-white px-4 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
