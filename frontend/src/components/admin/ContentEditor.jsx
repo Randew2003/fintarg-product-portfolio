@@ -65,9 +65,9 @@ const cellValue = (v) => (v.trim().toLowerCase() === "yes" ? true : v.trim().toL
 function Labeled({ label, hint, children }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-slate-700">{label}</span>
+      <span className="text-sm font-medium text-copy-body">{label}</span>
       {children}
-      {hint && <span className="text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="text-xs text-copy-secondary">{hint}</span>}
     </label>
   );
 }
@@ -75,8 +75,8 @@ function Labeled({ label, hint, children }) {
 function Leaf({ node, value, onChange }) {
   if (node.t === "bool")
     return (
-      <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
-        <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} />
+      <label className="flex items-center gap-2.5 text-sm font-medium text-copy-body">
+        <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-copy-accent focus:ring-brand-600" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} />
         {node.label}
       </label>
     );
@@ -115,7 +115,7 @@ function Node({ node, value, onChange }) {
   return <Leaf node={node} value={value} onChange={onChange} />;
 }
 
-const mini = "rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-800 disabled:opacity-30";
+const mini = "rounded-md px-2 py-1 text-xs font-medium text-copy-secondary transition hover:bg-slate-200/70 hover:text-slate-800 disabled:opacity-30";
 
 function Rows({ node, value, onChange }) {
   const set = (i, v) => onChange(value.map((x, j) => (j === i ? v : x)));
@@ -128,7 +128,7 @@ function Rows({ node, value, onChange }) {
   };
   return (
     <div className="grid gap-3">
-      {node.label && <p className="text-sm font-semibold text-slate-900">{node.label} <span className="font-normal text-slate-400">({value.length})</span></p>}
+      {node.label && <p className="text-sm font-semibold text-copy-heading">{node.label} <span className="font-normal text-slate-400">({value.length})</span></p>}
       {value.map((item, i) => (
         <div key={i} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
           <div className="mb-3 flex items-center justify-between">
@@ -154,7 +154,7 @@ function Rows({ node, value, onChange }) {
         </div>
       ))}
       <button type="button" onClick={() => onChange([...value, clone(node.blank)])}
-        className="flex h-11 items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 text-sm font-semibold text-slate-600 transition hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-700">
+        className="flex h-11 items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 text-sm font-semibold text-copy-body transition hover:border-brand-400 hover:bg-brand-50/50 hover:text-copy-accent">
         <Icon name="plus" size={16} /> Add {node.noun}
       </button>
     </div>

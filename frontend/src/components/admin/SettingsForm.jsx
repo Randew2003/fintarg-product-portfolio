@@ -130,7 +130,7 @@ export function SettingsForm({ initial }) {
               )
             }
           >
-            {s.socialLinks.length === 0 && <p className="text-slate-500">No links yet.</p>}
+            {s.socialLinks.length === 0 && <p className="text-copy-secondary">No links yet.</p>}
             <ul className="flex flex-col gap-3">
               {s.socialLinks.map((l, i) => (
                 <li key={i} className="grid gap-2 sm:grid-cols-[160px_1fr_auto]">
@@ -199,7 +199,7 @@ export function SettingsForm({ initial }) {
               </Field>
               <div className="rounded-md border border-slate-200 bg-slate-50 p-4">
                 <p className="truncate text-[17px] text-brand-dark">{s.seoTitle || "Page title"}</p>
-                <p className="text-sm text-slate-600">{s.seoDescription || "Description preview"}</p>
+                <p className="text-sm text-copy-body">{s.seoDescription || "Description preview"}</p>
               </div>
             </div>
           </Card>

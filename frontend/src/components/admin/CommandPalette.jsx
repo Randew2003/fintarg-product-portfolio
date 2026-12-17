@@ -76,27 +76,27 @@ export function CommandPalette({ open, onClose, onLogout }) {
           >
             <div className="flex items-center gap-3 border-b border-slate-100 px-4">
               <Icon name="search" className="text-slate-400" />
-              <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search pages and content sections…" className="h-14 flex-1 bg-transparent text-[15px] text-slate-900 outline-none placeholder:text-slate-400" />
+              <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search pages and content sections…" className="h-14 flex-1 bg-transparent text-[15px] text-copy-heading outline-none placeholder:text-slate-400" />
               <Kbd>Esc</Kbd>
             </div>
             <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox">
-              {list.length === 0 && <li className="px-3 py-8 text-center text-sm text-slate-500">Nothing matches “{q}”.</li>}
+              {list.length === 0 && <li className="px-3 py-8 text-center text-sm text-copy-secondary">Nothing matches “{q}”.</li>}
               {list.map((c, i) => (
                 <li key={`${c.group}-${c.label}`} role="option" aria-selected={i === active}>
                   <button
                     type="button"
                     onMouseMove={() => setActive(i)}
                     onClick={() => run(c)}
-                    className={`flex h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm transition ${i === active ? "bg-blue-600 text-white" : "text-slate-700"}`}
+                    className={`flex h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm transition ${i === active ? "bg-brand-600 text-white" : "text-copy-body"}`}
                   >
                     <Icon name={c.icon} size={16} className={i === active ? "text-white" : "text-slate-400"} />
                     <span className="flex-1 font-medium">{c.label}</span>
-                    <span className={`text-xs ${i === active ? "text-blue-100" : "text-slate-400"}`}>{c.group}</span>
+                    <span className={`text-xs ${i === active ? "text-brand-100" : "text-slate-400"}`}>{c.group}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            <div className="flex items-center gap-4 border-t border-slate-100 bg-slate-50 px-4 py-2 text-xs text-slate-500">
+            <div className="flex items-center gap-4 border-t border-slate-100 bg-slate-50 px-4 py-2 text-xs text-copy-secondary">
               <span className="flex items-center gap-1"><Kbd>↑</Kbd><Kbd>↓</Kbd> to move</span>
               <span className="flex items-center gap-1"><Kbd>Enter</Kbd> to open</span>
             </div>

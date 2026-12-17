@@ -45,14 +45,14 @@ function ImageDrop({ name }) {
           pick(e.dataTransfer.files[0]);
         }
       }}
-      className={`flex min-h-[132px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed p-4 text-center transition focus-within:ring-4 focus-within:ring-blue-600/15 ${over ? "border-blue-500 bg-blue-50" : "border-slate-300 hover:border-blue-400 hover:bg-slate-50"}`}
+      className={`flex min-h-[132px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed p-4 text-center transition focus-within:ring-4 focus-within:ring-brand-600/15 ${over ? "border-brand-500 bg-brand-50" : "border-slate-300 hover:border-brand-400 hover:bg-slate-50"}`}
     >
       {preview ? (
         <img src={preview} alt="Selected file preview" className="max-h-32 rounded-lg object-contain" />
       ) : (
         <>
           <Icon name="upload" size={22} className="text-slate-400" />
-          <span className="text-sm font-medium text-slate-700">Drop an image here, or click to browse</span>
+          <span className="text-sm font-medium text-copy-body">Drop an image here, or click to browse</span>
           <span className="text-xs text-slate-400">JPG, PNG or WebP, up to 2 MB</span>
         </>
       )}
@@ -72,10 +72,10 @@ function Thumb({ item, cfg, onDelete, confirming, setConfirming }) {
       )}
       <div className="p-3.5">
         {item.kind === "testimonial" && <p className="mb-1 text-amber-400">{"★".repeat(item.rating)}</p>}
-        <p className="truncate text-sm font-semibold text-slate-900">{item.title || item.name}</p>
-        {item.kind === "testimonial" && <p className="mt-1 line-clamp-3 text-sm text-slate-600">“{item.text}”</p>}
+        <p className="truncate text-sm font-semibold text-copy-heading">{item.title || item.name}</p>
+        {item.kind === "testimonial" && <p className="mt-1 line-clamp-3 text-sm text-copy-body">“{item.text}”</p>}
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          {item.shop && <span className="text-xs text-slate-500">{item.shop}</span>}
+          {item.shop && <span className="text-xs text-copy-secondary">{item.shop}</span>}
           {item.device && <Badge tone="blue">{item.device === "pc" ? "PC" : item.device === "tab" ? "Tablet" : "Mobile"}</Badge>}
           {item.galleryType && <Badge tone={item.galleryType === "shop" ? "green" : "slate"}>{item.galleryType === "shop" ? "In a shop" : "System"}</Badge>}
           {item.kind === "video" && <Badge tone="slate">{item.steps?.length ?? 0} steps</Badge>}
@@ -83,11 +83,11 @@ function Thumb({ item, cfg, onDelete, confirming, setConfirming }) {
         <div className="mt-3 flex justify-end">
           {confirming ? (
             <span className="flex items-center gap-2 text-sm">
-              <button type="button" onClick={() => setConfirming(null)} className="font-medium text-slate-500 hover:text-slate-800">Cancel</button>
+              <button type="button" onClick={() => setConfirming(null)} className="font-medium text-copy-secondary hover:text-slate-800">Cancel</button>
               <button type="button" onClick={onDelete} className="rounded-md bg-red-600 px-2.5 py-1 font-semibold text-white hover:bg-red-700">Delete</button>
             </span>
           ) : (
-            <button type="button" onClick={() => setConfirming(item.id)} className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-slate-500 transition hover:bg-red-50 hover:text-red-600">
+            <button type="button" onClick={() => setConfirming(item.id)} className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-copy-secondary transition hover:bg-red-50 hover:text-red-600">
               <Icon name="trash" size={15} /> Remove
             </button>
           )}
@@ -146,7 +146,7 @@ export function ItemsPanel({ kind }) {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="order-2 xl:order-1">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-900">{list.length ? `${list.length} added` : "Nothing added yet"}</h3>
+          <h3 className="text-sm font-semibold text-copy-heading">{list.length ? `${list.length} added` : "Nothing added yet"}</h3>
           {list.length > 0 ? <Badge tone="green">Showing your content</Badge> : <Badge tone="amber">Showing sample content</Badge>}
         </div>
         {list.length === 0 ? (

@@ -30,15 +30,15 @@ function PreviewDrawer({ open, onClose }) {
           className="fixed inset-y-0 right-0 z-40 flex w-[min(100vw,520px)] flex-col border-l border-slate-200 bg-white shadow-2xl"
         >
           <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4">
-            <p className="text-sm font-semibold text-slate-900">Live preview</p>
+            <p className="text-sm font-semibold text-copy-heading">Live preview</p>
             <div className="flex items-center gap-2">
               <div className="flex rounded-lg bg-slate-100 p-0.5" role="group" aria-label="Preview size">
                 {[["mobile", "Mobile"], ["desktop", "Desktop"]].map(([d, l]) => (
-                  <button key={d} type="button" onClick={() => setDevice(d)} className={`rounded-md px-3 py-1 text-xs font-semibold transition ${device === d ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"}`}>{l}</button>
+                  <button key={d} type="button" onClick={() => setDevice(d)} className={`rounded-md px-3 py-1 text-xs font-semibold transition ${device === d ? "bg-white text-copy-heading shadow-sm" : "text-copy-secondary"}`}>{l}</button>
                 ))}
               </div>
-              <button type="button" onClick={() => setBump((b) => b + 1)} aria-label="Reload preview" title="Reload" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><Icon name="refresh" size={17} /></button>
-              <button type="button" onClick={onClose} aria-label="Close preview" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><Icon name="close" size={18} /></button>
+              <button type="button" onClick={() => setBump((b) => b + 1)} aria-label="Reload preview" title="Reload" className="rounded-lg p-2 text-copy-secondary hover:bg-slate-100"><Icon name="refresh" size={17} /></button>
+              <button type="button" onClick={onClose} aria-label="Close preview" className="rounded-lg p-2 text-copy-secondary hover:bg-slate-100"><Icon name="close" size={18} /></button>
             </div>
           </div>
           <div className="flex-1 overflow-auto bg-slate-200 p-4">
@@ -115,11 +115,11 @@ function Screen() {
                         type="button"
                         aria-current={on ? "page" : undefined}
                         onClick={() => go(k)}
-                        className={`flex h-10 w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition ${on ? "bg-blue-600 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100"}`}
+                        className={`flex h-10 w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition ${on ? "bg-brand-600 text-white shadow-sm" : "text-copy-body hover:bg-slate-100"}`}
                       >
                         <Icon name={META[k][2]} size={16} />
                         <span className="flex-1 text-left">{META[k][0]}</span>
-                        {badge !== "" && <span className={`rounded-full px-1.5 text-xs font-semibold ${on ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"}`}>{badge}</span>}
+                        {badge !== "" && <span className={`rounded-full px-1.5 text-xs font-semibold ${on ? "bg-white/20 text-white" : "bg-slate-200 text-copy-body"}`}>{badge}</span>}
                       </button>
                     </li>
                   );
@@ -131,12 +131,12 @@ function Screen() {
 
         <section className="min-w-0">
           <div className="mb-5 flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-copy-accent">
               <Icon name={icon} size={20} />
             </span>
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-              <p className="mt-0.5 text-sm text-slate-500">{desc}</p>
+              <h2 className="text-lg font-semibold text-copy-heading">{title}</h2>
+              <p className="mt-0.5 text-sm text-copy-secondary">{desc}</p>
             </div>
           </div>
           {SECTIONS[tab] ? <ContentEditor key={tab} section={tab} onDirty={setDirty} /> : <ItemsPanel key={tab} kind={tab} />}

@@ -60,19 +60,18 @@ export function AdminShell({ email, name, children }) {
   }
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-[#0b1437] text-slate-300">
+    <div className="brand-on-dark flex h-full flex-col bg-brand-950 text-slate-300">
       <div className="flex h-16 shrink-0 items-center gap-3 px-5">
-        <img src="/brand/fintarg-icon.png" alt="" className="h-9 w-9 rounded-lg bg-white object-contain p-0.5" />
         <div className="leading-tight">
-          <p className="text-[15px] font-semibold text-white">Fintarg</p>
-          <p className="text-[11px] uppercase tracking-widest text-blue-300/70">Admin</p>
+          <img src="/brand/fintarg-logo-full.png" alt="Fintarg" className="h-6 w-auto object-contain" />
+          <p className="text-[11px] uppercase tracking-widest text-brand-300/70">Admin</p>
         </div>
       </div>
 
       <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3 py-2">
         {NAV.map((g) => (
           <div key={g.group} className="mb-5">
-            <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">{g.group}</p>
+            <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-widest text-copy-secondary">{g.group}</p>
             <ul className="space-y-0.5">
               {g.items.map((n) => {
                 const active = isActive(n.href);
@@ -86,7 +85,7 @@ export function AdminShell({ email, name, children }) {
                       {active && (
                         <motion.span
                           layoutId="admin-nav"
-                          className="absolute inset-0 rounded-lg bg-blue-600 shadow-lg shadow-blue-900/40"
+                          className="absolute inset-0 rounded-lg bg-brand-600 shadow-lg shadow-brand-900/40"
                           transition={{ type: "spring", stiffness: 420, damping: 34 }}
                         />
                       )}
@@ -103,7 +102,7 @@ export function AdminShell({ email, name, children }) {
 
       <div className="shrink-0 border-t border-white/10 p-3">
         <div className="flex items-center gap-3 rounded-lg px-2 py-2">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white">
             {initials(name || email)}
           </span>
           <div className="min-w-0 flex-1 leading-tight">
@@ -159,25 +158,25 @@ export function AdminShell({ email, name, children }) {
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+              className="rounded-lg p-2 text-copy-body hover:bg-slate-100 lg:hidden"
             >
               <Icon name="menu" size={22} />
             </button>
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
               <span className="hidden text-slate-400 sm:inline">Admin</span>
               <span className="hidden text-slate-300 sm:inline">/</span>
-              <span className="font-semibold text-slate-900">{current?.label ?? "Admin"}</span>
+              <span className="font-semibold text-copy-heading">{current?.label ?? "Admin"}</span>
             </nav>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setPalette(true)}
-              className="hidden h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 pl-3 pr-2 text-sm text-slate-500 transition hover:border-slate-300 hover:bg-white sm:flex"
+              className="hidden h-9 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 pl-3 pr-2 text-sm text-copy-secondary transition hover:border-slate-300 hover:bg-white sm:flex"
             >
               <Icon name="search" size={15} /> Search or jump to… <Kbd>Ctrl K</Kbd>
             </button>
-            <button type="button" onClick={() => setPalette(true)} aria-label="Search" className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 sm:hidden">
+            <button type="button" onClick={() => setPalette(true)} aria-label="Search" className="rounded-lg p-2 text-copy-body hover:bg-slate-100 sm:hidden">
               <Icon name="search" size={20} />
             </button>
             <a href="/" target="_blank" rel="noopener noreferrer" className="btn-admin-ghost !h-9">

@@ -67,7 +67,7 @@ function Ring({ items, radius, duration, reverse, active, setActive }) {
                     onMouseEnter={() => setActive(t)}
                     onFocus={() => setActive(t)}
                     onClick={() => setActive(on ? null : t)}
-                    className={`glass flex h-[52px] w-[52px] items-center justify-center rounded-full transition-all duration-300 sm:h-[62px] sm:w-[62px] ${on ? "scale-125 border-brand bg-brand/20 shadow-[0_0_34px_-2px_rgba(59,130,246,0.9)]" : "shadow-[0_0_20px_-8px_rgba(59,130,246,0.7)]"}`}
+                    className={`glass flex h-[52px] w-[52px] items-center justify-center rounded-full transition-all duration-300 sm:h-[62px] sm:w-[62px] ${on ? "scale-125 border-brand bg-brand/20 shadow-[0_0_34px_-2px_rgb(var(--brand-600)_/_0.9)]" : "shadow-[0_0_20px_-8px_rgb(var(--brand-600)_/_0.7)]"}`}
                   >
                     <Logo name={t.name} />
                   </button>
@@ -118,7 +118,7 @@ export function Stack({ technologies }) {
           {/* hub */}
           <div className="absolute inset-[37%] flex items-center justify-center" aria-live="polite">
             <span className="absolute inset-0 animate-ping rounded-full bg-brand/15 [animation-duration:3s] motion-reduce:animate-none" aria-hidden="true" />
-            <div className="glass relative flex h-full w-full flex-col items-center justify-center rounded-full border-brand/40 px-2 text-center shadow-[0_0_50px_-10px_rgba(59,130,246,0.8)]">
+            <div className="glass relative flex h-full w-full flex-col items-center justify-center rounded-full border-brand/40 px-2 text-center shadow-[0_0_50px_-10px_rgb(var(--brand-600)_/_0.8)]">
               {active ? (
                 <>
                   <span className="text-sm font-semibold leading-tight sm:text-lg">{active.name}</span>

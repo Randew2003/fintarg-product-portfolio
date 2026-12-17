@@ -39,20 +39,20 @@ export function Dashboard({ items, content, activity }) {
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-[#0b1437] p-6 text-white shadow-lg shadow-blue-900/20 sm:p-8"
+        className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-950 p-6 text-white shadow-lg shadow-brand-900/20 sm:p-8"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-sky-300/25 blur-3xl" />
-        <p className="relative text-sm text-blue-100">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-brand-300/25 blur-3xl" />
+        <p className="relative text-sm text-brand-100">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
         <h1 className="relative mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
           {greeting}, {admin.name || "Admin"}
         </h1>
-        <p className="relative mt-2 max-w-xl text-sm text-blue-100/90">
+        <p className="relative mt-2 max-w-xl text-sm text-brand-100/90">
           {done === STATS.length
             ? "Every section of the website is using your own content."
             : `${STATS.length - done} section${STATS.length - done === 1 ? "" : "s"} still show sample content. Add your own to finish the website.`}
         </p>
         <div className="relative mt-5 flex flex-wrap gap-3">
-          <Link to="/admin/portfolio" className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50">
+          <Link to="/admin/portfolio" className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-copy-accent shadow-sm transition hover:bg-brand-50">
             <Icon name="content" size={16} /> Edit website
           </Link>
           <a href="/" target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/30 px-4 text-sm font-semibold transition hover:bg-white/10">
@@ -70,11 +70,11 @@ export function Dashboard({ items, content, activity }) {
             transition={{ delay: 0.05 * i }}
             className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-copy-accent">
               <Icon name={icon} />
             </span>
-            <p className="mt-4 text-3xl font-semibold tracking-tight text-slate-900">{k === "sections" ? `${edited}/9` : count(k)}</p>
-            <p className="mt-0.5 text-sm text-slate-500">{label}</p>
+            <p className="mt-4 text-3xl font-semibold tracking-tight text-copy-heading">{k === "sections" ? `${edited}/9` : count(k)}</p>
+            <p className="mt-0.5 text-sm text-copy-secondary">{label}</p>
           </motion.div>
         ))}
       </div>
@@ -83,7 +83,7 @@ export function Dashboard({ items, content, activity }) {
         <div className="space-y-6">
           <Card title="Setup checklist" subtitle={`${done} of ${STATS.length} media sections have your own content`}>
             <div className="mb-5 h-2 overflow-hidden rounded-full bg-slate-100">
-              <motion.div initial={{ width: 0 }} animate={{ width: `${(done / STATS.length) * 100}%` }} transition={{ duration: 0.8 }} className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-700" />
+              <motion.div initial={{ width: 0 }} animate={{ width: `${(done / STATS.length) * 100}%` }} transition={{ duration: 0.8 }} className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700" />
             </div>
             <ul className="divide-y divide-slate-100">
               {STATS.map(([k, label, icon]) => (
@@ -92,7 +92,7 @@ export function Dashboard({ items, content, activity }) {
                     <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${count(k) ? "bg-emerald-50 text-emerald-600" : "bg-slate-100 text-slate-400"}`}>
                       <Icon name={count(k) ? "check" : icon} />
                     </span>
-                    <span className="flex-1 text-sm font-medium text-slate-800 group-hover:text-blue-700">{META[k][0] ?? label}</span>
+                    <span className="flex-1 text-sm font-medium text-slate-800 group-hover:text-copy-accent">{META[k][0] ?? label}</span>
                     {count(k) ? <Badge tone="green">{count(k)} added</Badge> : <Badge tone="amber">Sample content</Badge>}
                   </Link>
                 </li>
@@ -103,12 +103,12 @@ export function Dashboard({ items, content, activity }) {
           <Card title="Quick actions">
             <div className="grid gap-3 sm:grid-cols-2">
               {QUICK.map(([k, label]) => (
-                <Link key={k} to={`/admin/portfolio?tab=${k}`} className="group flex items-center gap-3 rounded-lg border border-slate-200 px-4 py-3 transition hover:border-blue-300 hover:bg-blue-50/50">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <Link key={k} to={`/admin/portfolio?tab=${k}`} className="group flex items-center gap-3 rounded-lg border border-slate-200 px-4 py-3 transition hover:border-brand-300 hover:bg-brand-50/50">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-copy-accent">
                     <Icon name={META[k][2]} />
                   </span>
                   <span className="text-sm font-medium text-slate-800">{label}</span>
-                  <Icon name="plus" size={15} className="ml-auto text-slate-300 transition group-hover:text-blue-600" />
+                  <Icon name="plus" size={15} className="ml-auto text-slate-300 transition group-hover:text-copy-accent" />
                 </Link>
               ))}
             </div>
@@ -118,7 +118,7 @@ export function Dashboard({ items, content, activity }) {
         <Card
           title="Recent activity"
           action={
-            <Link to="/admin/activity" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+            <Link to="/admin/activity" className="text-sm font-medium text-copy-accent hover:text-copy-accent">
               View all
             </Link>
           }
@@ -129,12 +129,12 @@ export function Dashboard({ items, content, activity }) {
             <ol className="relative space-y-5 border-l border-slate-200 pl-5">
               {activity.map((a) => (
                 <li key={a.id} className="relative">
-                  <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-white" />
+                  <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-500 ring-4 ring-white" />
                   <div className="flex items-center gap-2">
                     <Badge tone={actionTone(a.action)}>{a.action}</Badge>
                     <span className="text-xs text-slate-400">{relTime(a.createdAt)}</span>
                   </div>
-                  {a.detail && <p className="mt-1 truncate text-sm text-slate-600">{a.detail}</p>}
+                  {a.detail && <p className="mt-1 truncate text-sm text-copy-body">{a.detail}</p>}
                 </li>
               ))}
             </ol>

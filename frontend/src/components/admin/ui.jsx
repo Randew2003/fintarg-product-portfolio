@@ -55,11 +55,11 @@ export function Icon({ name, size = 18, className = "" }) {
 export function Field({ label, hint, error, children, htmlFor }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-slate-700">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-copy-body">
         {label}
       </label>
       {children}
-      {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
+      {hint && !error && <p className="text-xs text-copy-secondary">{hint}</p>}
       {error && (
         <p role="alert" className="text-xs font-medium text-red-600">
           {error}
@@ -75,8 +75,8 @@ export function Card({ title, subtitle, children, action, className = "", flush 
       {(title || action) && (
         <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div className="min-w-0">
-            {title && <h2 className="text-base font-semibold text-slate-900">{title}</h2>}
-            {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
+            {title && <h2 className="text-base font-semibold text-copy-heading">{title}</h2>}
+            {subtitle && <p className="mt-0.5 text-sm text-copy-secondary">{subtitle}</p>}
           </div>
           {action}
         </div>
@@ -90,8 +90,8 @@ export function PageHeader({ title, subtitle, action }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
-        {subtitle && <p className="mt-1 max-w-2xl text-sm text-slate-500">{subtitle}</p>}
+        <h1 className="text-2xl font-semibold tracking-tight text-copy-heading">{title}</h1>
+        {subtitle && <p className="mt-1 max-w-2xl text-sm text-copy-secondary">{subtitle}</p>}
       </div>
       {action}
     </header>
@@ -109,8 +109,8 @@ export function Spinner({ className = "" }) {
 
 export function Loading({ label = "Loading…" }) {
   return (
-    <div className="flex items-center justify-center gap-3 py-24 text-sm text-slate-500" role="status">
-      <Spinner className="text-blue-600" /> {label}
+    <div className="flex items-center justify-center gap-3 py-24 text-sm text-copy-secondary" role="status">
+      <Spinner className="text-copy-accent" /> {label}
     </div>
   );
 }
@@ -130,17 +130,17 @@ export function EmptyState({ icon = "image", title, children }) {
         <Icon name={icon} size={20} />
       </span>
       <p className="font-medium text-slate-800">{title}</p>
-      {children && <p className="max-w-sm text-sm text-slate-500">{children}</p>}
+      {children && <p className="max-w-sm text-sm text-copy-secondary">{children}</p>}
     </div>
   );
 }
 
 const TONES = {
-  blue: "bg-blue-50 text-blue-700 ring-blue-600/15",
+  blue: "bg-brand-50 text-copy-accent ring-brand-600/15",
   green: "bg-emerald-50 text-emerald-700 ring-emerald-600/15",
   red: "bg-red-50 text-red-700 ring-red-600/15",
   amber: "bg-amber-50 text-amber-700 ring-amber-600/20",
-  slate: "bg-slate-100 text-slate-600 ring-slate-500/15",
+  slate: "bg-slate-100 text-copy-body ring-slate-500/15",
 };
 
 export function Badge({ tone = "slate", children }) {
@@ -171,5 +171,5 @@ export const initials = (name = "") =>
 export const Skeleton = ({ className = "" }) => <div aria-hidden="true" className={`animate-pulse rounded-lg bg-slate-200/70 ${className}`} />;
 
 export const Kbd = ({ children }) => (
-  <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] font-medium text-slate-500">{children}</kbd>
+  <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] font-medium text-copy-secondary">{children}</kbd>
 );

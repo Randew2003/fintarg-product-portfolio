@@ -31,7 +31,7 @@ export function ActivityView({ initial }) {
                 key={t}
                 type="button"
                 onClick={() => setType(t)}
-                className={`h-9 rounded-lg px-3 text-sm font-medium capitalize transition ${type === t ? "bg-blue-600 text-white shadow-sm" : "border border-slate-200 text-slate-600 hover:bg-slate-50"}`}
+                className={`h-9 rounded-lg px-3 text-sm font-medium capitalize transition ${type === t ? "bg-brand-600 text-white shadow-sm" : "border border-slate-200 text-copy-body hover:bg-slate-50"}`}
               >
                 {t === "all" ? "All" : t}
               </button>
@@ -47,7 +47,7 @@ export function ActivityView({ initial }) {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                <tr className="bg-slate-50 text-xs uppercase tracking-wider text-copy-secondary">
                   <th className="px-5 py-3 font-semibold">Admin</th>
                   <th className="px-5 py-3 font-semibold">Action</th>
                   <th className="px-5 py-3 font-semibold">Detail</th>
@@ -59,13 +59,13 @@ export function ActivityView({ initial }) {
                   <tr key={a.id} className="transition hover:bg-slate-50/70">
                     <td className="px-5 py-3">
                       <span className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-blue-700">{initials(a.adminEmail)}</span>
-                        <span className="max-w-[180px] truncate text-slate-700">{a.adminEmail}</span>
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-copy-accent">{initials(a.adminEmail)}</span>
+                        <span className="max-w-[180px] truncate text-copy-body">{a.adminEmail}</span>
                       </span>
                     </td>
                     <td className="px-5 py-3"><Badge tone={actionTone(a.action)}>{a.action}</Badge></td>
-                    <td className="max-w-[320px] truncate px-5 py-3 text-slate-600">{a.detail || "—"}</td>
-                    <td className="whitespace-nowrap px-5 py-3 text-right text-slate-500" title={new Date(a.createdAt).toLocaleString()}>{relTime(a.createdAt)}</td>
+                    <td className="max-w-[320px] truncate px-5 py-3 text-copy-body">{a.detail || "—"}</td>
+                    <td className="whitespace-nowrap px-5 py-3 text-right text-copy-secondary" title={new Date(a.createdAt).toLocaleString()}>{relTime(a.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>
