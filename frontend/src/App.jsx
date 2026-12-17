@@ -11,6 +11,7 @@ import { ToastProvider } from "@/components/admin/Toast";
 import HomePage from "@/pages/HomePage";
 import PortfolioAdminPage from "@/pages/admin/PortfolioAdminPage";
 import Portfolio from "@/components/mobixa/Portfolio";
+import { NAV } from "@/components/mobixa/portfolioData";
 import LoginPage from "@/pages/admin/LoginPage";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import DashboardPage from "@/pages/admin/DashboardPage";
@@ -26,32 +27,33 @@ function AdminRoot({ children }) {
   );
 }
 
-const PORTFOLIO_SECTIONS = new Set([
-  "overview",
-  "features",
-  "videos",
-  "pricing",
-  "customers",
-  "feedback",
-  "gallery",
-  "stack",
-  "about",
-  "contact",
-]);
+const PORTFOLIO_SECTIONS = new Set(NAV.map(([id]) => id));
 
 function PortfolioSectionRoute() {
   const { section } = useParams();
+  const location = useLocation();
+  const valid = !section || PORTFOLIO_SECTIONS.has(section);
 
   useEffect(() => {
-    if (PORTFOLIO_SECTIONS.has(section)) {
-      document.getElementById(section)?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      });
-    }
-  }, [section]);
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
 
-  if (!PORTFOLIO_SECTIONS.has(section)) return <Navigate to="/" replace />;
-  return <Portfolio key={section} section={section} />;
+  useEffect(() => {
+    const hash = location.hash.slice(1);
+    // Wait for the legacy hash redirect before scheduling a scroll.
+    if (!valid || hash === "top" || PORTFOLIO_SECTIONS.has(hash)) return;
+    const frame = window.requestAnimationFrame(() => {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      if (section) document.getElementById(section)?.scrollIntoView({ behavior, block: "start" });
+      else window.scrollTo({ top: 0, behavior });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [section, location.key, location.hash, valid]);
+
+  if (!valid) return <Navigate to="/" replace />;
+  return <Portfolio />;
 }
 
 export default function App() {
@@ -88,8 +90,7 @@ export default function App() {
   return (
     <Providers>
       <Routes>
-        <Route path="/" element={<Portfolio />} />
-        <Route path="/:section" element={<PortfolioSectionRoute />} />
+        <Route path="/:section?" element={<PortfolioSectionRoute />} />
         <Route path="/case-study" element={<HomePage />} />
         <Route
           path="/admin/login"

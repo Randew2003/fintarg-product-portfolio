@@ -179,15 +179,27 @@ function Header() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.dataset.section)),
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    document.querySelectorAll('[data-section]').forEach((el) => obs.observe(el));
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    const anchors = [...document.querySelectorAll('[id]')].filter((el) => NAV.some(([id]) => el.id === id));
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30);
+      let current = 'overview';
+      // Match the scroll-mt-24 anchor offset, including scroll-position rounding.
+      const offset = anchors[0] ? parseFloat(getComputedStyle(anchors[0]).scrollMarginTop) + 2 : 0;
+      for (const anchor of anchors) {
+        if (anchor.getBoundingClientRect().top <= offset) current = anchor.id;
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = anchors.at(-1)?.id ?? current;
+      }
+      setActive(current);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { obs.disconnect(); window.removeEventListener('scroll', onScroll); };
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const solid = scrolled || open;
@@ -201,7 +213,7 @@ function Header() {
         </a>
         <nav className="hidden items-center gap-0.5 xl:flex">
           {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`}
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
               className={`relative rounded-full px-3 py-2 text-sm font-semibold transition-colors ${active === id ? (solid ? 'text-blue-700' : 'text-white') : solid ? 'text-slate-600 hover:text-blue-700' : 'text-blue-100/80 hover:text-white'}`}>
               {active === id && <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-blue-50' : 'bg-white/15'}`} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
               {label}
@@ -224,7 +236,7 @@ function Header() {
             className="overflow-hidden border-t border-blue-100 bg-white xl:hidden">
             <div className="grid grid-cols-2 gap-2 p-4">
               {NAV.map(([id, label]) => (
-                <a key={id} href={`#${id}`} onClick={() => setOpen(false)}
+                <a key={id} href={`#${id}`} onClick={() => setOpen(false)} aria-current={active === id ? 'location' : undefined}
                   className={`rounded-xl px-4 py-3 text-sm font-semibold ${active === id ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-900'}`}>{label}</a>
               ))}
             </div>
@@ -323,7 +335,7 @@ function Clients() {
   const list = added.length ? added.map((c) => ({ name: c.name, src: c.imageUrl })) : CLIENTS.map((c) => ({ name: c.name, src: `/portfolio/clients/${c.logo}` }));
   const row = [...list, ...list];
   return (
-    <section className="bg-white pb-16 pt-6">
+    <section id="customers" data-section="customers" className="scroll-mt-24 bg-white pb-16 pt-6">
       <div className="text-center text-sm font-bold uppercase tracking-[0.16em] text-slate-400">Customer content pending approval</div>
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
@@ -442,9 +454,9 @@ function Overview() {
 
 /* ---------- features by role ---------- */
 
-function Features({ initialRole }) {
+function Features() {
   const roles = useSection('roles', ROLES);
-  const [roleId, setRoleId] = useState(() => roles.some((r) => r.id === initialRole) ? initialRole : roles[0]?.id);
+  const [roleId, setRoleId] = useState(() => roles[0]?.id);
   const [device, setDevice] = useState('pc');
   const role = roles.find((r) => r.id === roleId) ?? roles[0];
   if (!role) return null;
@@ -473,7 +485,7 @@ function Features({ initialRole }) {
             className="mx-auto mb-6 max-w-2xl text-center text-base font-semibold text-slate-700 md:text-xl">{role.emoji} {role.intro}</motion.p>
         </AnimatePresence>
 
-        <div id={role.id === 'customer' ? 'customers' : undefined} className="mb-10 flex scroll-mt-24 justify-center gap-2">
+        <div className="mb-10 flex scroll-mt-24 justify-center gap-2">
           {[['pc', '💻', 'PC'], ['tab', '📟', 'Tablet'], ['mobile', '📱', 'Mobile']].map(([d, e, l]) => (
             <button type="button" key={d} onClick={() => setDevice(d)}
               className={`rounded-xl px-4 py-2 text-sm font-bold transition ${device === d ? 'bg-slate-900 text-white shadow-lg' : 'border border-blue-100 bg-white text-slate-600 hover:border-blue-300'}`}>
@@ -486,7 +498,7 @@ function Features({ initialRole }) {
           {role.modules.map((m, idx) => {
             const label = `${role.name} — ${m.title}`;
             return (
-              <motion.div data-section={role.id === 'customer' && idx === 0 ? 'customers' : undefined}
+              <motion.div
                 key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
                 <Card className="grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2">
                   <div className={idx % 2 ? 'lg:order-2' : ''}>
@@ -665,7 +677,7 @@ function Feedback() {
               </div>
               <p className="relative mt-4 text-sm leading-relaxed text-slate-700 sm:text-base md:text-lg">“{t.text}”</p>
               <div className="relative mt-6 flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 font-bold text-white">{t.name[0]}</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 font-bold text-white">{t.name?.[0]}</span>
                 <div><div className="font-bold">{t.name}</div><div className="text-sm text-slate-500">{t.shop}</div></div>
               </div>
             </Card>
@@ -936,7 +948,7 @@ function Stack() {
 function About() {
   const BRAND = useBrand();
   const about = useSection('about', RAXWO);
-  const websites = about.websites.map((w, i) => ({ images: RAXWO.websites[i]?.images ?? [], ...w }));
+  const websites = about.websites.map((w, i) => ({ ...w, images: w.images ?? RAXWO.websites[i]?.images ?? [] }));
   return (
     <section data-section="about" className={`${WRAP} py-16 md:py-24`}>
       <SectionTitle id="about" kicker="About us" title={`About ${BRAND.company}`} sub={about.about} />
@@ -1092,6 +1104,7 @@ function FloatingActions() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -1111,7 +1124,7 @@ function FloatingActions() {
   );
 }
 
-export default function Portfolio({ section }) {
+export default function Portfolio() {
   return (
     <PortfolioProvider>
       <MotionConfig reducedMotion="user">
@@ -1122,7 +1135,7 @@ export default function Portfolio({ section }) {
         <Clients />
         <Overview />
         <Band />
-        <Features initialRole={section === 'customers' ? 'customer' : undefined} />
+        <Features />
         <Videos />
         <Pricing />
         <Feedback />
