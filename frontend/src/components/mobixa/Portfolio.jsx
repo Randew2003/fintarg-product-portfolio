@@ -1079,8 +1079,8 @@ function About() {
           <Reveal key={t} delay={i * 0.1}>
             <div className="h-full rounded-3xl bg-[#27272A] p-7 text-white shadow-xl shadow-[#0E7490]/15 transition hover:-translate-y-1.5">
               <div className="text-4xl">{e}</div>
-              <h3 className="mt-3 text-[20px] font-semibold text-[#18181B]">{t}</h3>
-              <p className="mt-1.5 text-sm text-white md:text-base">{d}</p>
+              <h3 className="mt-3 text-[20px] font-semibold text-white">{t}</h3>
+              <p className="mt-1.5 text-sm text-[#D4D4D8] md:text-base">{d}</p>
             </div>
           </Reveal>
         ))}
