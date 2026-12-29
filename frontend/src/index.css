@@ -23,8 +23,8 @@
   }
   .mobixa-page {
     font-family: 'Poppins', system-ui, sans-serif;
-    --brand-400: 34 211 238; --brand-500: 59 130 246;
-    --brand-600: 37 99 235; --brand-800: 24 24 27;
+    --brand-400: 34 211 238; --brand-500: 14 116 144;
+    --brand-600: 14 116 144; --brand-800: 39 39 42;
   }
   html {
     scroll-behavior: smooth;
