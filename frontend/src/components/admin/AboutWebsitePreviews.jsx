@@ -60,10 +60,10 @@ function PreviewSlot({ group, slot, items, reload }) {
       setFile(null);
       if (input.current) input.current.value = '';
       reload();
-      toast('success', 'Preview saved. It is now live on the website.');
+      toast('success', 'Cover saved. It is now live on the website.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed.');
-      toast('error', 'Could not save the preview.');
+      toast('error', 'Could not save the cover.');
     } finally {
       setBusy(false);
     }
@@ -73,9 +73,9 @@ function PreviewSlot({ group, slot, items, reload }) {
     <form onSubmit={save} className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/60">
       <div className="relative flex aspect-video items-center justify-center overflow-hidden border-b border-slate-200 bg-slate-100">
         {source ? (
-          <img key={source} src={source} alt={`${group.name} — ${slot.label}`} className="h-full w-full object-contain" onError={() => { if (!preview) setBrokenSource(current); }} />
+          <img key={source} src={source} alt={`${group.name} — ${slot.label}`} className="h-full w-full object-cover object-top" onError={() => { if (!preview) setBrokenSource(current); }} />
         ) : (
-          <div className="flex flex-col items-center gap-2 text-xs text-copy-secondary"><Icon name="image" size={26} className="text-slate-400" /> No preview uploaded</div>
+          <div className="flex flex-col items-center gap-2 text-xs text-copy-secondary"><Icon name="image" size={26} className="text-slate-400" /> No cover uploaded</div>
         )}
       </div>
       <div className="flex flex-col gap-3 p-4">
@@ -90,7 +90,7 @@ function PreviewSlot({ group, slot, items, reload }) {
         </label>
         {error && <p role="alert" className="text-xs font-medium text-red-600">{error}</p>}
         <button disabled={!file || busy} type="submit" className="btn-admin justify-center text-xs">
-          {busy ? <><Spinner /> Saving…</> : item ? 'Replace preview' : 'Publish preview'}
+          {busy ? <><Spinner /> Saving…</> : item ? 'Replace cover' : 'Publish cover'}
         </button>
       </div>
     </form>
@@ -102,16 +102,16 @@ export function AboutWebsitePreviews() {
   return (
     <div className="mt-6 space-y-5">
       <div>
-        <h3 className="text-lg font-semibold text-copy-heading">Website previews</h3>
-        <p className="mt-1 text-sm text-copy-secondary">Manage the six About card images independently. JPG, PNG or WebP, up to 2 MB each. Changes are published only when you save the selected image.</p>
+        <h3 className="text-lg font-semibold text-copy-heading">Website covers</h3>
+        <p className="mt-1 text-sm text-copy-secondary">Manage one cover per website. A wide 16:9 image works best. JPG, PNG or WebP, up to 2 MB each. Changes are published only when you save the selected image.</p>
       </div>
-      {ABOUT_PREVIEW_GROUPS.map((group) => (
-        <Card key={group.key} title={group.name} subtitle="One main preview and two secondary previews">
-          <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
-            {group.slots.map((slot) => <PreviewSlot key={slot.title} group={group} slot={slot} items={items} reload={reload} />)}
-          </div>
-        </Card>
-      ))}
+      <div className="grid gap-4 xl:grid-cols-2">
+        {ABOUT_PREVIEW_GROUPS.map((group) => (
+          <Card key={group.key} title={group.name}>
+            <PreviewSlot key={group.cover.title} group={group} slot={group.cover} items={items} reload={reload} />
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }

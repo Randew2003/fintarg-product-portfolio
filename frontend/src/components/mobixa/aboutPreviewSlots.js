@@ -3,28 +3,18 @@
  * Proprietary and confidential. See the LICENSE file in the project root.
  */
 
-// Stable CMS identities; only the public About cards use the Raxwo and additional preview keys.
+// Dedicated cover keys avoid changing screenshots used elsewhere. Legacy main previews remain valid fallbacks.
 const slot = (title, device, label, filename, legacy = []) => ({ title, device, label, filename, legacy });
 export const ABOUT_PREVIEW_GROUPS = [
   {
     key: 'fintarg',
     name: 'Fintarg — Official Application',
-    slots: [
-      slot('fintarg-sign-in', 'pc', 'Main preview · Sign in', 'fintarg-app-1.png'),
-      slot('fintarg-create-account', 'pc', 'Secondary preview · Create account', 'fintarg-app-2.png'),
-      slot('fintarg-about-extra', 'pc', 'Secondary preview · Additional screen', 'fintarg-app-3.png', [
-        ['fintarg-create-account', 'tab'],
-      ]),
-    ],
+    cover: slot('fintarg-about-cover', 'pc', 'Cover image', 'fintarg-app-1.png', [['fintarg-sign-in', 'pc']]),
   },
   {
     key: 'raxwo',
     name: 'Raxwo (Pvt) Ltd',
-    slots: [
-      slot('raxwo-about-home', 'pc', 'Main preview · Home', 'raxwo-1.png'),
-      slot('raxwo-about-services', 'pc', 'Secondary preview · Services', 'raxwo-2.png'),
-      slot('raxwo-about-products', 'pc', 'Secondary preview · Products', 'raxwo-3.png'),
-    ],
+    cover: slot('raxwo-about-cover', 'pc', 'Cover image', 'raxwo-1.png', [['raxwo-about-home', 'pc']]),
   },
 ];
 
@@ -46,11 +36,17 @@ export function findAboutPreview(items, slot) {
   return undefined;
 }
 
-export function aboutPreviewSources(website, items, fallbackImages = []) {
+export function aboutCoverSources(website, items, fallbackImages = []) {
   const group = aboutPreviewGroup(website);
-  if (!group) return (website.images ?? fallbackImages).map((filename) => [`/portfolio/raxwo/${filename}`]);
-  return group.slots.map((slot, index) => [
-    findAboutPreview(items, slot)?.imageUrl,
-    `/portfolio/raxwo/${website.images?.[index] ?? slot.filename}`,
-  ].filter(Boolean));
+  if (!group) {
+    const filename = (website.images ?? fallbackImages)[0];
+    return filename ? [`/portfolio/raxwo/${filename}`] : [];
+  }
+  const { cover } = group;
+  // If a dedicated upload fails to load, try the previous main screenshot before static assets.
+  const candidates = [[cover.title, cover.device], ...cover.legacy];
+  return [...new Set([
+    ...candidates.map(([title, device]) => findAboutPreview(items, { title, device, legacy: [] })?.imageUrl),
+    `/portfolio/raxwo/${website.images?.[0] ?? cover.filename}`,
+  ].filter(Boolean))];
 }

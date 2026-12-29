@@ -9,7 +9,7 @@ import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
   VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO,
 } from './portfolioData';
-import { aboutPreviewSources } from './aboutPreviewSlots';
+import { aboutCoverSources } from './aboutPreviewSlots';
 import { PortfolioProvider, useBrand, useKind, useSection, useShotSrcs } from './adminTools';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -1072,7 +1072,7 @@ function About() {
   const screens = useKind('screen');
   const websites = about.websites.map((w, i) => ({
     ...w,
-    sources: aboutPreviewSources(w, screens, RAXWO.websites[i]?.images ?? []),
+    coverSources: aboutCoverSources(w, screens, RAXWO.websites[i]?.images ?? []),
   }));
   return (
     <section data-section="about" className="bg-[#F5F3EE] py-16 md:py-24">
@@ -1092,19 +1092,13 @@ function About() {
       <div className="grid gap-8 lg:grid-cols-2">
         {websites.map((w, i) => (
           <Reveal key={w.name} delay={i * 0.1}>
-            <Card className="p-6">
+            <Card className="h-full p-4 sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h3 className="text-[20px] font-semibold text-[#18181B]">🌐 {w.name}</h3>
-                {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="portfolio-primary rounded-full bg-[#0E7490] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#155E75]">Visit ↗</a>}
+                <h3 className="text-base font-semibold text-[#18181B] sm:text-[20px]">{w.name}</h3>
+                {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="portfolio-primary shrink-0 whitespace-nowrap rounded-full bg-[#0E7490] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#155E75]">Visit ↗</a>}
               </div>
-              <div className="overflow-hidden rounded-xl border border-[#DEDAD1]">
-                <div className="flex gap-1.5 bg-[#ECFEFF] px-3 py-2"><span className="h-2.5 w-2.5 rounded-full bg-red-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
-                <Img srcs={w.sources[0]} label={`${w.name} — home`} className="aspect-[16/9] w-full object-contain" />
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                {w.sources.slice(1).map((sources) => (
-                  <Img key={sources.at(-1)} srcs={sources} label={w.name} className="aspect-[16/10] w-full rounded-xl border border-[#DEDAD1] object-contain" />
-                ))}
+              <div className="overflow-hidden rounded-2xl border border-[#DEDAD1] bg-slate-950">
+                <Img srcs={w.coverSources} label={`${w.name} — website cover`} className="block aspect-video w-full object-cover object-top" />
               </div>
             </Card>
           </Reveal>
