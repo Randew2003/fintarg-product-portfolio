@@ -26,6 +26,75 @@
     --brand-400: 34 211 238; --brand-500: 14 116 144;
     --brand-600: 14 116 144; --brand-800: 39 39 42;
   }
+  .mobixa-page .portfolio-card {
+    transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+  }
+  .mobixa-page .portfolio-primary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .mobixa-page .portfolio-primary::after {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -35%;
+    width: 28%;
+    transform: skewX(-18deg) translateX(-180%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+    transition: transform 650ms ease;
+    pointer-events: none;
+  }
+  .mobixa-page .portfolio-primary:hover::after {
+    transform: skewX(-18deg) translateX(520%);
+  }
+  .mobixa-page .portfolio-primary:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .mobixa-page .portfolio-card:hover {
+    transform: translateY(-4px);
+  }
+  .mobixa-page .portfolio-card:hover {
+    border-color: rgb(var(--brand-600) / 0.55);
+  }
+  .mobixa-page input,
+  .mobixa-page textarea,
+  .mobixa-page select {
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+  .mobixa-page button,
+  .mobixa-page a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobixa-page .portfolio-nav-link {
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+  @media (hover: none) {
+    .mobixa-page .portfolio-card:hover {
+      transform: none;
+    }
+  }
+  @media (max-width: 639px) {
+    .mobixa-page {
+      overflow-x: clip;
+    }
+    .mobixa-page [data-section] {
+      scroll-margin-top: 68px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobixa-page .portfolio-card,
+    .mobixa-page .portfolio-primary,
+    .mobixa-page .portfolio-primary::after,
+    .mobixa-page input,
+    .mobixa-page textarea,
+    .mobixa-page select,
+    .mobixa-page button,
+    .mobixa-page a {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;

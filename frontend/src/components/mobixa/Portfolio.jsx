@@ -18,12 +18,16 @@ const WRAP = 'mx-auto max-w-7xl px-4 lg:px-8';
 
 function Reveal({ children, delay = 0, y = 56, x = 0, className = '' }) {
   return (
-    <motion.div className={className} initial={{ opacity: 0, y, x, scale: 0.94, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.9, delay, ease: EASE }}>
+    <motion.div className={className} initial={{ opacity: 0, y: Math.min(y, 24), x }}
+      whileInView={{ opacity: 1, y: 0, x: 0 }}
+      viewport={{ once: true, margin: '-60px' }} transition={{ duration: reduceMotionSafe() ? 0 : 0.52, delay: reduceMotionSafe() ? 0 : delay, ease: EASE }}>
       {children}
     </motion.div>
   );
+}
+
+function reduceMotionSafe() {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 // Counts up from 0 when it scrolls into view: "50+", "99.9%", "1M+".
@@ -89,15 +93,15 @@ function Placeholder({ label, className = '' }) {
 }
 
 // Tries each src in order, then falls back to a labelled placeholder.
-function Img({ srcs, label, className = '' }) {
+function Img({ srcs, label, className = '', eager = false }) {
   const list = [].concat(srcs).filter(Boolean);
-  return <ImageWithFallback key={JSON.stringify(list)} list={list} label={label} className={className} />;
+  return <ImageWithFallback key={JSON.stringify(list)} list={list} label={label} className={className} eager={eager} />;
 }
 
-function ImageWithFallback({ list, label, className }) {
+function ImageWithFallback({ list, label, className, eager = false }) {
   const [i, setI] = useState(0);
   if (i >= list.length) return <Placeholder label={label} className={className} />;
-  return <img src={list[i]} alt={label} loading="lazy" onError={() => setI(i + 1)} className={`${className.includes('object-contain') ? '' : 'object-cover'} ${className}`} />;
+  return <img src={list[i]} alt={label} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} onError={() => setI(i + 1)} className={`${className.includes('object-contain') ? '' : 'object-cover'} ${className}`} />;
 }
 
 function Video({ file, youtube, label, className = '' }) {
@@ -114,14 +118,14 @@ function Video({ file, youtube, label, className = '' }) {
   return <video className={`aspect-video w-full bg-black ${className}`} src={`/portfolio/videos/${file}`} controls preload="metadata" onError={() => setFailed(true)} />;
 }
 
-function LaptopMockup({ shot, label, showcase = false, clean = false }) {
+function LaptopMockup({ shot, label, showcase = false, clean = false, eager = false }) {
   const srcs = useShotSrcs(shot, 'pc');
   return (
     <div className="mx-auto w-full max-w-2xl [perspective:1200px]">
       <div className={`relative rounded-[1.15rem] bg-gradient-to-br from-[#d8dde3] via-[#4b5057] to-[#15171b] p-[3px] ${clean ? '' : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.72),0_28px_55px_-24px_rgba(2,6,23,0.78)]'} ${showcase ? 'ring-1 ring-[#22D3EE]/25' : 'ring-1 ring-slate-500/50'}`}>
         <div className="relative overflow-hidden rounded-[0.95rem] bg-black p-[7px]">
           <span aria-hidden="true" className="absolute left-1/2 top-[3px] z-10 h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-[#18202b] ring-1 ring-black/80" />
-          <Img key={shot + 'pc'} srcs={srcs} label={label} className="block aspect-[16/10] w-full rounded-[0.55rem] bg-slate-950 object-contain" />
+          <Img key={shot + 'pc'} srcs={srcs} label={label} eager={eager} className="block aspect-[16/10] w-full rounded-[0.55rem] bg-slate-950 object-contain" />
           {!clean && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[0.55rem] bg-gradient-to-br from-white/10 via-transparent to-black/10" />}
         </div>
       </div>
@@ -144,14 +148,14 @@ function TabletMockup({ shot, label, clean = false }) {
   );
 }
 
-function PhoneMockup({ shot, label, className = 'w-52', showcase = false, clean = false, heroFrame = false }) {
+function PhoneMockup({ shot, label, className = 'w-52', showcase = false, clean = false, heroFrame = false, eager = false }) {
   const srcs = useShotSrcs(shot, 'mobile');
   return (
     <div className={`relative mx-auto ${heroFrame ? 'rounded-[2rem]' : 'rounded-[2.65rem]'} bg-gradient-to-br from-[#eef1f4] via-[#737980] to-[#17191d] p-[3px] ${clean ? '' : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.72),0_24px_50px_-20px_rgba(2,6,23,0.82)]'} ring-1 ${showcase ? 'ring-[#22D3EE]/30' : 'ring-slate-500/45'} ${className}`}>
       <div className={`relative ${heroFrame ? 'rounded-[1.72rem]' : 'rounded-[2.42rem]'} bg-black p-[6px]`}>
         <span aria-hidden="true" className="absolute left-1/2 top-[9px] z-10 h-[18px] w-[54px] -translate-x-1/2 rounded-full bg-black" />
         <span aria-hidden="true" className="absolute left-1/2 top-[16px] z-20 h-[5px] w-[5px] translate-x-[17px] rounded-full bg-[#263247] ring-1 ring-black" />
-        <Img key={shot + 'mobile'} srcs={srcs} label={label} className={`block aspect-[9/19.5] w-full ${heroFrame ? 'rounded-[1.45rem]' : 'rounded-[2.05rem]'} bg-slate-950 object-contain`} />
+        <Img key={shot + 'mobile'} srcs={srcs} label={label} eager={eager} className={`block aspect-[9/19.5] w-full ${heroFrame ? 'rounded-[1.45rem]' : 'rounded-[2.05rem]'} bg-slate-950 object-contain`} />
         {!clean && <span aria-hidden="true" className={`pointer-events-none absolute inset-[6px] ${heroFrame ? 'rounded-[1.45rem]' : 'rounded-[2.05rem]'} bg-gradient-to-br from-white/10 via-transparent to-black/10`} />}
       </div>
     </div>
@@ -183,7 +187,7 @@ function SectionTitle({ id, kicker, title, sub, light = false }) {
 }
 
 const Card = ({ className = '', children }) => (
-  <div className={`rounded-3xl border border-[#DEDAD1] bg-[#FCFBF8] shadow-[0_8px_30px_-12px_rgba(39,39,42,0.14)] ${className}`}>{children}</div>
+  <div className={`portfolio-card rounded-3xl border border-[#DEDAD1] bg-[#FCFBF8] shadow-[0_8px_30px_-12px_rgba(39,39,42,0.14)] ${className}`}>{children}</div>
 );
 
 /* ---------- header ---------- */
@@ -221,8 +225,14 @@ function Header() {
   }, []);
 
   const solid = scrolled || open;
+  useEffect(() => {
+    if (!open) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [open]);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? 'bg-[#F5F3EE]/92 shadow-sm shadow-[#27272A]/5 backdrop-blur-xl' : 'bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${solid ? 'bg-[#F5F3EE]/92 shadow-sm shadow-[#27272A]/5 backdrop-blur-xl' : 'bg-transparent'}`}>
       <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#0E7490] to-[#22D3EE]" />
       <div className={`${WRAP} flex h-[68px] items-center justify-between`}>
         <a href="#top" className="flex items-center gap-2.5">
@@ -235,14 +245,14 @@ function Header() {
         <nav className="hidden items-center gap-0.5 xl:flex">
           {NAV.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
-              className={`relative rounded-full px-3 py-2 text-sm font-semibold transition-colors ${active === id ? (solid ? 'text-[#0E7490]' : 'text-white') : solid ? 'text-[#52525B] hover:text-[#0E7490]' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}>
+              className={`portfolio-nav-link relative rounded-full px-3 py-2 text-sm font-semibold ${active === id ? (solid ? 'text-[#0E7490]' : 'text-white') : solid ? 'text-[#52525B] hover:text-[#0E7490]' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}>
               {active === id && <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-[#ECFEFF]' : 'bg-white/10'}`} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
               {label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href="#contact" className={`hidden rounded-full px-5 py-2.5 text-sm font-bold transition sm:inline-block ${solid ? 'bg-[#0E7490] text-white hover:bg-[#155E75]' : 'bg-[#0E7490] text-white shadow-lg shadow-[#0E7490]/30 hover:bg-[#155E75]'}`}>
+          <a href="#contact" className={`portfolio-primary hidden rounded-full px-5 py-2.5 text-sm font-bold transition sm:inline-block ${solid ? 'bg-[#0E7490] text-white hover:bg-[#155E75]' : 'bg-[#0E7490] text-white shadow-lg shadow-[#0E7490]/30 hover:bg-[#155E75]'}`}>
             Book a demo
           </a>
           <button type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}
@@ -371,7 +381,7 @@ function Hero() {
             </span>
           </motion.div>
           <motion.div {...rise(0.45)} className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="group animate-glow rounded-full bg-[#0E7490] px-6 py-3 text-sm font-bold text-white shadow-xl shadow-[#0E7490]/30 transition hover:-translate-y-0.5 hover:bg-[#155E75] hover:shadow-2xl sm:px-8 sm:py-4 sm:text-base">
+            <a href="#contact" className="group portfolio-primary animate-glow rounded-full bg-[#0E7490] px-6 py-3 text-sm font-bold text-white shadow-xl shadow-[#0E7490]/30 transition hover:-translate-y-0.5 hover:bg-[#155E75] hover:shadow-2xl sm:px-8 sm:py-4 sm:text-base">
               Book a free demo <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a href="#features" className="rounded-full border-2 border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:border-white/50 hover:bg-white/10 sm:px-8 sm:py-4 sm:text-base">See what it does</a>
@@ -391,7 +401,7 @@ function Hero() {
             <motion.div {...showcaseRise(0.25)} className="relative z-10 min-w-0">
               <motion.div {...showcaseDrift(8, 7.2, 1)} className="relative mx-auto w-full max-w-2xl [transform:translateZ(58px)] [transform-style:preserve-3d] md:max-w-[calc(100%+1.25rem)]">
                 <div className="pointer-events-none absolute inset-x-8 -bottom-10 h-20 rounded-[50%] bg-black/70 blur-2xl" />
-                <LaptopMockup shot="fintarg-dashboard" label="Fintarg financial dashboard (PC)" showcase />
+                <LaptopMockup shot="fintarg-dashboard" label="Fintarg financial dashboard (PC)" showcase eager />
                 <div className="pointer-events-none absolute right-0 top-2 translate-x-2 -translate-y-[65%] md:top-0 md:translate-x-[28%] lg:translate-x-2 xl:translate-x-[36%]">
                   <motion.div {...showcaseRise(0.58, 0)}>
                     <motion.div {...showcaseDrift(4, 6.2)}>
@@ -404,7 +414,7 @@ function Hero() {
             <motion.div {...showcaseRise(0.42)} className="-mt-1 justify-self-center md:mt-0 md:w-full">
               <motion.div {...showcaseDrift(7, 8.1, 0.7)} className="relative z-20 [transform:translateZ(105px)_rotateY(10deg)_rotateX(4deg)] [transform-style:preserve-3d]">
                 <div className="pointer-events-none absolute inset-x-2 -bottom-7 h-14 rounded-[50%] bg-black/75 blur-xl" />
-                <PhoneMockup shot="fintarg-dashboard" label="Fintarg dashboard (Mobile)" className="w-[7.875rem]" showcase heroFrame />
+                <PhoneMockup shot="fintarg-dashboard" label="Fintarg dashboard (Mobile)" className="w-[7.875rem]" showcase heroFrame eager />
               </motion.div>
             </motion.div>
           </div>
@@ -569,7 +579,7 @@ function Features() {
           <div className="mx-auto flex w-max gap-2 rounded-full bg-[#FCFBF8] p-1.5 shadow-md shadow-[#27272A]/5">
             {roles.map((r) => (
               <button type="button" key={r.id} onClick={() => setRoleId(r.id)}
-                className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${role.id === r.id ? 'text-white' : 'text-[#52525B] hover:text-[#0E7490]'}`}>
+                className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition-[color,background-color,box-shadow] duration-200 ${role.id === r.id ? 'text-white' : 'text-[#52525B] hover:text-[#0E7490]'}`}>
                 {role.id === r.id && <motion.span layoutId="role-pill" className="absolute inset-0 rounded-full bg-[#0E7490] shadow-lg shadow-[#0E7490]/30" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
                 <span className="relative">{r.emoji} {r.name}</span>
               </button>
@@ -1091,7 +1101,7 @@ function About() {
             <Card className="p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h3 className="text-[20px] font-semibold text-[#18181B]">🌐 {w.name}</h3>
-                {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="rounded-full bg-[#0E7490] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#155E75]">Visit ↗</a>}
+                {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="portfolio-primary rounded-full bg-[#0E7490] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#155E75]">Visit ↗</a>}
               </div>
               <div className="overflow-hidden rounded-xl border border-[#DEDAD1]">
                 <div className="flex gap-1.5 bg-[#ECFEFF] px-3 py-2"><span className="h-2.5 w-2.5 rounded-full bg-red-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
@@ -1117,6 +1127,7 @@ function Contact() {
   const BRAND = useBrand();
   const plans = useSection('plans', PLANS);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   // shortcut: no backend inbox, so the form opens WhatsApp with the message filled in. Add an API route if leads must be stored.
   const submit = (e) => {
@@ -1124,7 +1135,11 @@ function Contact() {
     const f = Object.fromEntries(new FormData(e.currentTarget));
     const text = `Fintarg Inquiry\nName: ${f.name}\nBusiness / Organization: ${f.shop}\nPhone: ${f.phone}\nEmail: ${f.email || '-'}\nWorkspace: ${f.plan}\n\n${f.message}`;
     window.open(`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    setSent(true);
+    setSubmitting(true);
+    window.setTimeout(() => {
+      setSubmitting(false);
+      setSent(true);
+    }, 350);
   };
 
   const input = 'mt-1.5 w-full rounded-xl border-2 border-[#DEDAD1] bg-[#FCFBF8] px-4 py-3 outline-none transition focus:border-[#0E7490] focus:bg-[#FCFBF8] focus:shadow-[0_0_0_4px_rgba(14,116,144,0.12)]';
@@ -1169,7 +1184,7 @@ function Contact() {
                   <select name="plan" className={input}>{plans.map((p) => <option key={p.id}>{p.name}</option>)}<option>Not sure yet</option></select>
                 </label>
                 <label className="text-sm font-bold sm:col-span-2">Message *<textarea name="message" required rows={4} maxLength={1000} className={input} /></label>
-                <button className="animate-glow rounded-full bg-[#0E7490] py-4 text-base font-bold text-white shadow-lg shadow-[#22D3EE]/30 transition hover:-translate-y-0.5 hover:bg-[#155E75] hover:shadow-xl sm:col-span-2">📨 Send message</button>
+                <button disabled={submitting} className="animate-glow portfolio-primary rounded-full bg-[#0E7490] py-4 text-base font-bold text-white shadow-lg shadow-[#22D3EE]/30 transition hover:-translate-y-0.5 hover:bg-[#155E75] hover:shadow-xl disabled:cursor-wait disabled:opacity-80 sm:col-span-2">{submitting ? 'Opening WhatsApp…' : '📨 Send message'}</button>
               </form>
             )}
           </Card>
