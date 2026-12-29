@@ -169,7 +169,7 @@ function SectionTitle({ id, kicker, title, sub, light = false }) {
 }
 
 const Card = ({ className = '', children }) => (
-  <div className={`rounded-3xl border border-[#A5F3FC] bg-white shadow-[0_8px_30px_-12px_rgba(24,24,27,0.14)] ${className}`}>{children}</div>
+  <div className={`rounded-3xl border border-[#DEDAD1] bg-[#FCFBF8] shadow-[0_8px_30px_-12px_rgba(39,39,42,0.14)] ${className}`}>{children}</div>
 );
 
 /* ---------- header ---------- */
@@ -208,7 +208,7 @@ function Header() {
 
   const solid = scrolled || open;
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? 'bg-white/90 shadow-sm shadow-[#18181B]/5 backdrop-blur-xl' : 'bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? 'bg-[#F5F3EE]/92 shadow-sm shadow-[#27272A]/5 backdrop-blur-xl' : 'bg-transparent'}`}>
       <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#0E7490] to-[#22D3EE]" />
       <div className={`${WRAP} flex h-[68px] items-center justify-between`}>
         <a href="#top" className="flex items-center gap-2.5">
@@ -222,7 +222,7 @@ function Header() {
           {NAV.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
               className={`relative rounded-full px-3 py-2 text-sm font-semibold transition-colors ${active === id ? (solid ? 'text-[#0E7490]' : 'text-white') : solid ? 'text-[#52525B] hover:text-[#0E7490]' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}>
-              {active === id && <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-[#EFF6FF]' : 'bg-white/10'}`} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+              {active === id && <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-[#ECFEFF]' : 'bg-white/10'}`} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
               {label}
             </a>
           ))}
@@ -240,7 +240,7 @@ function Header() {
       <AnimatePresence>
         {open && (
           <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-[#A5F3FC] bg-white xl:hidden">
+            className="overflow-hidden border-t border-[#DEDAD1] bg-[#F5F3EE] xl:hidden">
             <div className="grid grid-cols-2 gap-2 p-4">
               {NAV.map(([id, label]) => (
                 <a key={id} href={`#${id}`} onClick={() => setOpen(false)} aria-current={active === id ? 'location' : undefined}
@@ -271,7 +271,7 @@ function HeroOverviewCard({ reduceMotion }) {
   }, [amount, visible, reduceMotion]);
 
   return (
-    <div ref={ref} className="min-w-[9.5rem] whitespace-nowrap rounded-xl bg-white px-3 py-2.5 shadow-[0_12px_28px_-12px_rgba(32,36,43,0.55)] ring-1 ring-[#A5F3FC]">
+    <div ref={ref} className="min-w-[9.5rem] whitespace-nowrap rounded-xl bg-[#FCFBF8] px-3 py-2.5 shadow-[0_12px_28px_-12px_rgba(39,39,42,0.55)] ring-1 ring-[#DEDAD1]">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-medium text-[#52525B]">Monthly overview</span>
         <span className="rounded bg-[#ECFEFF] px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#18181B]">Sample</span>
@@ -397,7 +397,7 @@ function Hero() {
         </motion.div>
       </div>
 
-      <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-14 w-full text-white">
+      <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-14 w-full text-[#F5F3EE]">
         <path fill="currentColor" d="M0 80V40C240 0 480 0 720 30s480 40 720 0v50z" />
       </svg>
     </section>
@@ -409,12 +409,12 @@ function Clients() {
   const list = added.length ? added.map((c) => ({ name: c.name, src: c.imageUrl })) : CLIENTS.map((c) => ({ name: c.name, src: `/portfolio/clients/${c.logo}` }));
   const row = [...list, ...list];
   return (
-    <section id="customers" data-section="customers" className="scroll-mt-24 bg-white pb-16 pt-6">
+    <section id="customers" data-section="customers" className="scroll-mt-24 bg-[#F5F3EE] pb-16 pt-6">
       <div className="text-center text-sm font-bold uppercase tracking-[0.16em] text-[#52525B]">Customer content pending approval</div>
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
           {row.map((c, i) => (
-            <div key={i} className="flex h-20 w-44 items-center justify-center overflow-hidden rounded-2xl border border-[#A5F3FC] bg-[#ECFEFF] p-3 transition hover:-translate-y-1 hover:border-[#22D3EE]/50 hover:bg-white">
+            <div key={i} className="flex h-20 w-44 items-center justify-center overflow-hidden rounded-2xl border border-[#DEDAD1] bg-[#FCFBF8] p-3 transition hover:-translate-y-1 hover:border-[#0E7490]/50 hover:bg-[#FCFBF8]">
               <Img srcs={c.src} label={c.name} className="h-full w-full object-contain grayscale transition hover:grayscale-0" />
             </div>
           ))}
@@ -442,7 +442,7 @@ function Overview() {
   const ring = (n) => (step === n ? 'border-[#0E7490] shadow-[0_0_0_4px_rgba(14,116,144,0.15)]' : 'border-[#A5F3FC]');
 
   return (
-    <section data-section="overview" className="relative overflow-hidden bg-[#F4F4F5] py-14 md:py-20">
+    <section data-section="overview" className="relative overflow-hidden bg-[#EBE8E0] py-14 md:py-20">
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#0E7490]/08 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-20 h-96 w-96 rounded-full bg-[#0E7490]/08 blur-3xl" />
       <div className={WRAP}>
@@ -477,7 +477,7 @@ function Overview() {
                 <button type="button" key={t} onClick={() => setStep(i)}
                   className={`relative block w-full overflow-hidden rounded-2xl border-2 p-4 text-left transition ${step === i ? 'border-[#0E7490] bg-[#ECFEFF]' : 'border-[#A5F3FC] hover:bg-[#ECFEFF]'}`}>
                   <span className="flex gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-2xl shadow-sm">{e}</span>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FCFBF8] text-2xl shadow-sm">{e}</span>
                     <span>
                       <span className="block text-xs font-bold tracking-widest text-[#0E7490]">STEP {i + 1}</span>
                       <span className="block font-bold text-[#18181B]">{t}</span>
@@ -492,7 +492,7 @@ function Overview() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="overflow-hidden rounded-3xl border border-[#A5F3FC] bg-white shadow-[0_8px_30px_-12px_rgb(var(--brand-800)_/_0.25)]">
+          <div className="overflow-hidden rounded-3xl border border-[#DEDAD1] bg-[#FCFBF8] shadow-[0_8px_30px_-12px_rgba(39,39,42,0.20)]">
             <div className="flex items-center justify-between bg-gradient-to-r from-[#18181B] via-[#27272A] to-[#0E7490] px-6 py-4 text-white">
               <div>
                 <div className="text-[11px] font-semibold tracking-widest text-[#ECFEFF]">FINANCIAL OVERVIEW</div>
@@ -545,14 +545,14 @@ function Features() {
   if (!role) return null;
 
   return (
-    <section data-section="features" className="relative overflow-hidden bg-white py-14 md:py-20">
+    <section data-section="features" className="relative overflow-hidden bg-[#F5F3EE] py-14 md:py-20">
       <Blob className="-left-24 top-40 h-80 w-80 bg-[#22D3EE]/08" />
       <div className={`${WRAP} relative`}>
         <SectionTitle id="features" kicker="Features by workspace" title="A workspace for every financial responsibility"
           sub="Choose a workspace to explore its tools step by step on PC, tablet, and mobile." />
 
         <div className="sticky top-[68px] z-30 -mx-4 mb-8 overflow-x-auto bg-[#ECFEFF]/90 px-4 py-3 backdrop-blur lg:static lg:bg-transparent lg:backdrop-blur-none">
-          <div className="mx-auto flex w-max gap-2 rounded-full bg-white p-1.5 shadow-md shadow-[#18181B]/5">
+          <div className="mx-auto flex w-max gap-2 rounded-full bg-[#FCFBF8] p-1.5 shadow-md shadow-[#27272A]/5">
             {roles.map((r) => (
               <button type="button" key={r.id} onClick={() => setRoleId(r.id)}
                 className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${role.id === r.id ? 'text-white' : 'text-[#52525B] hover:text-[#0E7490]'}`}>
@@ -571,7 +571,7 @@ function Features() {
         <div className="mb-10 flex scroll-mt-24 justify-center gap-2">
           {[['pc', '💻', 'PC'], ['tab', '📟', 'Tablet'], ['mobile', '📱', 'Mobile']].map(([d, e, l]) => (
             <button type="button" key={d} onClick={() => setDevice(d)}
-              className={`rounded-xl px-4 py-2 text-sm font-bold transition ${device === d ? 'border border-[#22D3EE]/40 bg-[#0E7490] text-white shadow-lg shadow-[#22D3EE]/20' : 'border border-[#A5F3FC] bg-white text-[#52525B] hover:border-[#0E7490] hover:text-[#0E7490]'}`}>
+              className={`rounded-xl px-4 py-2 text-sm font-bold transition ${device === d ? 'border border-[#22D3EE]/40 bg-[#0E7490] text-white shadow-lg shadow-[#22D3EE]/20' : 'border border-[#DEDAD1] bg-[#FCFBF8] text-[#52525B] hover:border-[#0E7490] hover:text-[#0E7490]'}`}>
               {e} {l}
             </button>
           ))}
@@ -628,13 +628,13 @@ function Videos() {
   const added = useKind('video');
   const videos = added.length ? added : VIDEOS;
   return (
-    <section data-section="videos" className="bg-[#F4F4F5] py-14 md:py-20">
+    <section data-section="videos" className="bg-[#EBE8E0] py-14 md:py-20">
       <div className={WRAP}>
       <SectionTitle id="videos" kicker="Feature videos" title="Watch it work, one feature at a time" />
       <div className="space-y-8">
         {videos.map((v, idx) => (
           <Reveal key={v.id ?? v.title}>
-            <Card className={`grid items-center gap-8 overflow-hidden p-5 md:p-8 lg:grid-cols-[1.4fr_1fr] ${idx % 3 === 0 ? 'border-[#0E7490]/20 bg-[#ECFEFF]' : idx % 3 === 1 ? 'border-[#22D3EE]/20 bg-[#F4F4F5]' : 'border-[#22D3EE]/20 bg-[#ECFEFF]'}`}>
+            <Card className={`grid items-center gap-8 overflow-hidden p-5 md:p-8 lg:grid-cols-[1.4fr_1fr] ${idx % 3 === 0 ? 'border-[#DEDAD1] bg-[#FCFBF8]' : idx % 3 === 1 ? 'border-[#DEDAD1] bg-[#F5F3EE]' : 'border-[#A5F3FC] bg-[#FCFBF8]'}`}>
               <div className={`overflow-hidden rounded-2xl shadow-xl shadow-[#18181B]/10 ${idx % 2 ? 'lg:order-2' : ''}`}>
                 <Video file={v.file} youtube={v.youtube} label={v.title} />
               </div>
@@ -687,7 +687,7 @@ function Pricing() {
         <div className="grid gap-6 pt-4 md:grid-cols-2 lg:grid-cols-4">
           {plans.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
-              <div className={`relative flex h-full flex-col rounded-3xl border bg-white p-7 transition hover:-translate-y-2 ${p.popular ? 'border-transparent bg-[linear-gradient(white,white)_padding-box,linear-gradient(135deg,#0E7490,#22D3EE,#22D3EE)_border-box] shadow-[0_24px_70px_-18px_rgba(14,116,144,0.45)] lg:-mt-4 lg:pb-11' : `shadow-sm ${i % 3 === 0 ? 'border-[#0E7490]/25 hover:border-[#0E7490]/60' : i % 3 === 1 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60' : 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60'} hover:shadow-xl`}`}>
+              <div className={`relative flex h-full flex-col rounded-3xl border bg-[#FCFBF8] p-7 transition hover:-translate-y-2 ${p.popular ? 'border-transparent bg-[linear-gradient(#FCFBF8,#FCFBF8)_padding-box,linear-gradient(135deg,#0E7490,#22D3EE,#22D3EE)_border-box] shadow-[0_24px_70px_-18px_rgba(14,116,144,0.45)] lg:-mt-4 lg:pb-11' : `shadow-sm ${i % 3 === 0 ? 'border-[#DEDAD1] hover:border-[#0E7490]/60' : i % 3 === 1 ? 'border-[#DEDAD1] hover:border-[#22D3EE]/60' : 'border-[#A5F3FC] hover:border-[#22D3EE]/60'} hover:shadow-xl`}`}>
                 {p.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0E7490] px-4 py-1 text-xs font-bold tracking-wide text-white shadow-lg shadow-[#22D3EE]/20">⭐ MOST POPULAR</span>}
                 <div className="text-3xl">{p.emoji}</div>
                 <h3 className="mt-2 text-[20px] font-semibold text-[#18181B]">{p.name}</h3>
@@ -713,7 +713,7 @@ function Pricing() {
 
         <h3 className="mb-6 mt-16 text-center text-2xl font-bold tracking-tight text-[#FFFFFF] md:mt-24 md:text-3xl">Compare plans</h3>
         <Reveal>
-          <div className="overflow-x-auto rounded-3xl border border-[#A5F3FC] bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-3xl border border-[#DEDAD1] bg-[#FCFBF8] shadow-sm">
             <table className="w-full min-w-[680px] text-sm">
               <thead>
                 <tr className="bg-[#ECFEFF]">
@@ -749,13 +749,13 @@ function Feedback() {
   const testimonials = addedT.length ? addedT : TESTIMONIALS;
   const voices = addedV.length ? addedV : VOICE_VIDEOS;
   return (
-    <section data-section="feedback" className="bg-white py-16 md:py-24">
+    <section data-section="feedback" className="bg-[#F5F3EE] py-16 md:py-24">
       <div className={WRAP}>
       <SectionTitle id="feedback" kicker="Client feedback" title="Verified customer feedback coming soon" />
       <div className="grid gap-6 md:grid-cols-3">
         {testimonials.map((t, i) => (
           <Reveal key={t.id ?? i} delay={i * 0.1}>
-            <Card className={`relative h-full overflow-hidden p-7 transition hover:-translate-y-1.5 ${i % 3 === 0 ? 'border-[#0E7490]/20 bg-[#ECFEFF]' : i % 3 === 1 ? 'border-[#22D3EE]/20 bg-[#F4F4F5]' : 'border-[#22D3EE]/20 bg-[#ECFEFF]'}`}>
+            <Card className={`relative h-full overflow-hidden p-7 transition hover:-translate-y-1.5 ${i % 3 === 0 ? 'border-[#DEDAD1] bg-[#FCFBF8]' : i % 3 === 1 ? 'border-[#DEDAD1] bg-[#F5F3EE]' : 'border-[#A5F3FC] bg-[#FCFBF8]'}`}>
               <span aria-hidden="true" className="absolute -right-2 -top-6 text-[110px] font-black leading-none text-[#ECFEFF]">”</span>
               <div className="relative flex items-center gap-2">
                 <span aria-label={t.rating ? `${t.rating} out of 5 stars` : 'Five-star design preview; verified rating pending'} className="text-lg tracking-widest text-amber-400">
@@ -776,7 +776,7 @@ function Feedback() {
       <div className="grid gap-6 md:grid-cols-3">
         {voices.map((v, i) => (
           <Reveal key={v.id ?? v.file} delay={i * 0.1}>
-            <Card className={`overflow-hidden transition hover:-translate-y-1.5 ${i % 3 === 0 ? 'border-[#0E7490]/20 bg-[#ECFEFF]' : i % 3 === 1 ? 'border-[#22D3EE]/20 bg-[#F4F4F5]' : 'border-[#22D3EE]/20 bg-[#ECFEFF]'}`}>
+            <Card className={`overflow-hidden transition hover:-translate-y-1.5 ${i % 3 === 0 ? 'border-[#DEDAD1] bg-[#FCFBF8]' : i % 3 === 1 ? 'border-[#DEDAD1] bg-[#F5F3EE]' : 'border-[#A5F3FC] bg-[#FCFBF8]'}`}>
               <Video file={v.file} youtube={v.youtube} label={`${v.name} — ${v.shop}`} />
               <div className="p-4"><div className="font-bold">{v.name}</div><div className="text-sm text-[#52525B]">{v.shop}</div></div>
             </Card>
@@ -793,7 +793,7 @@ function Feedback() {
 function WhyUs() {
   const why = useSection('why', WHY_US);
   return (
-    <section className="relative overflow-hidden bg-[#F4F4F5] py-16 md:py-24">
+    <section className="relative overflow-hidden bg-[#EBE8E0] py-16 md:py-24">
       <Blob className="-left-20 top-10 h-72 w-72 bg-[#0E7490]/10" />
       <Blob className="-right-20 bottom-0 h-80 w-80 bg-[#22D3EE]/10 [animation-delay:-6s]" />
       <div className={`${WRAP} relative`}>
@@ -802,7 +802,7 @@ function WhyUs() {
           {why.map(([e, t, d], i) => (
             <Reveal key={t} delay={(i % 4) * 0.08}>
               <Tilt className="h-full">
-              <div className={`group h-full rounded-3xl border bg-white p-6 transition duration-300 hover:-translate-y-2 ${              i % 4 === 0 ? 'border-[#0E7490]/25 hover:border-[#0E7490]/60 hover:shadow-[#0E7490]/15' : i % 4 === 1 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15' : i % 4 === 2 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15' : 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15'} hover:shadow-xl`}>
+              <div className={`group h-full rounded-3xl border bg-[#FCFBF8] p-6 transition duration-300 hover:-translate-y-2 ${              i % 4 === 0 ? 'border-[#0E7490]/25 hover:border-[#0E7490]/60 hover:shadow-[#0E7490]/15' : i % 4 === 1 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15' : i % 4 === 2 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15' : 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15'} hover:shadow-xl`}>
                 <div style={{ animationDelay: `-${(i % 4) * 1.2}s` }} className={`flex h-14 w-14 animate-float items-center justify-center rounded-2xl text-2xl shadow-lg motion-reduce:animate-none ${i % 4 === 0 ? 'bg-[#0E7490]/12 text-[#0E7490] shadow-[#0E7490]/10' : i % 4 === 1 ? 'bg-[#22D3EE]/12 text-[#0369A1] shadow-[#22D3EE]/10' : i % 4 === 2 ? 'bg-[#22D3EE]/12 text-[#0369A1] shadow-[#22D3EE]/10' : 'bg-[#22D3EE]/12 text-[#0E7490] shadow-[#22D3EE]/10'}`}>{e}</div>
                 <h3 className="mt-4 text-[20px] font-semibold tracking-tight text-[#18181B]">{t}</h3>
                 <p className="mt-1.5 text-sm text-[#52525B] md:text-base">{d}</p>
@@ -840,12 +840,12 @@ function Gallery() {
   }, [zoom]);
 
   return (
-    <section data-section="gallery" className="bg-white py-16 md:py-24">
+    <section data-section="gallery" className="bg-[#F5F3EE] py-16 md:py-24">
       <div className={WRAP}>
       <SectionTitle id="gallery" kicker="Gallery" title="Fintarg product gallery" />
       <div className="mb-10 flex justify-center gap-2">
         {[['all', '🌟 All'], ['system', '💻 Product'], ['shop', '🏢 Workspaces']].map(([f, l]) => (
-          <button type="button" key={f} onClick={() => setFilter(f)} className={`relative rounded-full px-6 py-2.5 text-sm font-bold transition-colors ${filter === f ? 'text-white' : 'border border-[#A5F3FC] bg-white text-[#52525B] hover:border-[#0E7490]'}`}>
+          <button type="button" key={f} onClick={() => setFilter(f)} className={`relative rounded-full px-6 py-2.5 text-sm font-bold transition-colors ${filter === f ? 'text-white' : 'border border-[#DEDAD1] bg-[#FCFBF8] text-[#52525B] hover:border-[#0E7490]'}`}>
             {filter === f && <motion.span layoutId="gal-pill" className="absolute inset-0 rounded-full bg-[#0E7490] shadow-lg shadow-[#0E7490]/30" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
             <span className="relative">{l}</span>
           </button>
@@ -867,7 +867,7 @@ function Gallery() {
         {zoom && (
           <motion.div role="dialog" aria-label={zoom.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(null)}
             className="fixed inset-0 z-[60] flex items-center justify-center bg-[#18181B]/90 p-4 backdrop-blur-sm">
-            <motion.div initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} className="max-h-full max-w-5xl overflow-hidden rounded-2xl bg-white">
+            <motion.div initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} className="max-h-full max-w-5xl overflow-hidden rounded-2xl bg-[#FCFBF8]">
               <Img srcs={zoom.src} label={zoom.label} className="max-h-[80vh] w-full object-contain" />
               <div className="p-3 text-center font-bold">{zoom.label}</div>
             </motion.div>
@@ -1011,7 +1011,7 @@ function WhatsAppMark({ className }) {
 function Stack() {
   const stack = useSection('stack', STACK);
   return (
-    <section data-section="stack" className="relative overflow-hidden bg-gradient-to-b from-[#F4F4F5] to-white py-16 md:py-24">
+    <section data-section="stack" className="relative overflow-hidden bg-gradient-to-b from-[#EBE8E0] to-[#F5F3EE] py-16 md:py-24">
       <Blob className="-right-24 top-0 h-80 w-80 bg-[#0E7490]/10" />
       <div className={`${WRAP} relative`}>
         <SectionTitle id="stack" kicker="Tech stack" title="Modern, fast and reliable" sub="The verified technology behind the Fintarg application." />
@@ -1057,7 +1057,7 @@ function About() {
     return { ...w, sources };
   });
   return (
-    <section data-section="about" className="bg-white py-16 md:py-24">
+    <section data-section="about" className="bg-[#F5F3EE] py-16 md:py-24">
       <div className={WRAP}>
       <SectionTitle id="about" kicker="About us" title={`About ${BRAND.company}`} sub={about.about} />
       <div className="mb-16 grid gap-5 md:grid-cols-3">
@@ -1079,13 +1079,13 @@ function About() {
                 <h3 className="text-[20px] font-semibold text-[#18181B]">🌐 {w.name}</h3>
                 {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="rounded-full bg-[#0E7490] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#155E75]">Visit ↗</a>}
               </div>
-              <div className="overflow-hidden rounded-xl border border-[#A5F3FC]">
+              <div className="overflow-hidden rounded-xl border border-[#DEDAD1]">
                 <div className="flex gap-1.5 bg-[#ECFEFF] px-3 py-2"><span className="h-2.5 w-2.5 rounded-full bg-red-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
                 <Img srcs={w.sources[0]} label={`${w.name} — home`} className="aspect-[16/9] w-full object-contain" />
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 {w.sources.slice(1).map((sources) => (
-                  <Img key={sources.at(-1)} srcs={sources} label={w.name} className="aspect-[16/10] w-full rounded-xl border border-[#A5F3FC] object-contain" />
+                  <Img key={sources.at(-1)} srcs={sources} label={w.name} className="aspect-[16/10] w-full rounded-xl border border-[#DEDAD1] object-contain" />
                 ))}
               </div>
             </Card>
@@ -1113,9 +1113,9 @@ function Contact() {
     setSent(true);
   };
 
-  const input = 'mt-1.5 w-full rounded-xl border-2 border-[#A5F3FC] bg-white px-4 py-3 outline-none transition focus:border-[#0E7490] focus:bg-white focus:shadow-[0_0_0_4px_rgba(14,116,144,0.12)]';
+  const input = 'mt-1.5 w-full rounded-xl border-2 border-[#DEDAD1] bg-[#FCFBF8] px-4 py-3 outline-none transition focus:border-[#0E7490] focus:bg-[#FCFBF8] focus:shadow-[0_0_0_4px_rgba(14,116,144,0.12)]';
   return (
-    <section data-section="contact" className="bg-[#F4F4F5] py-16 md:py-24">
+    <section data-section="contact" className="bg-[#EBE8E0] py-16 md:py-24">
       <div className={`${WRAP} grid gap-8 lg:grid-cols-[1fr_1.3fr]`}>
         <Reveal>
           <div id="contact" className="relative h-full scroll-mt-24 overflow-hidden rounded-3xl bg-[#27272A] p-8 text-white shadow-2xl shadow-[#0E7490]/20 md:p-10">
@@ -1137,7 +1137,7 @@ function Contact() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <Card className="p-6 md:p-10">
+          <Card className="bg-[#FCFBF8] p-6 md:p-10">
             {sent ? (
               <div className="py-16 text-center">
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} className="text-6xl">🎉</motion.div>
@@ -1238,7 +1238,7 @@ export default function Portfolio() {
     <PortfolioProvider>
       <MotionConfig reducedMotion="user">
       {/* The site defaults to a dark theme; this page is light-only, so force light form controls/scrollbars. */}
-      <div className="mobixa-page overflow-x-clip bg-white text-[#52525B]" style={{ colorScheme: 'light' }}>
+      <div className="mobixa-page overflow-x-clip bg-[#F5F3EE] text-[#52525B]" style={{ colorScheme: 'light' }}>
         <Header />
         <Hero />
         <Clients />
