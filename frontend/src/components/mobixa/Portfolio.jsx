@@ -70,9 +70,9 @@ function Band({ reverse = false }) {
   const words = ['Cashflow Planning', 'Financial Management', 'Expense Tracking', 'Savings Goals', 'Salary Planning', 'Business Finance'];
   const half = [...words, ...words];
   return (
-    <div aria-hidden="true" className="overflow-hidden bg-gradient-to-r from-brand-700 via-brand-600 to-brand-700 py-3 text-white">
+    <div aria-hidden="true" className="overflow-hidden bg-[#18181B] py-3 text-white">
       <div className={`flex w-max gap-10 whitespace-nowrap text-base font-bold md:text-xl ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} motion-reduce:animate-none`}>
-        {[...half, ...half].map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-brand-300">✦</span></span>)}
+        {[...half, ...half].map((w, i) => <span key={i} className="flex items-center gap-10">{w}<span className="text-[#2563EB]">✦</span></span>)}
       </div>
     </div>
   );
@@ -82,8 +82,8 @@ function Band({ reverse = false }) {
 
 function Placeholder({ label, className = '' }) {
   return (
-    <div className={`flex items-center justify-center bg-gradient-to-br from-brand-100 to-brand-50 text-center ${className}`}>
-      <span className="px-3 font-mono text-[10px] uppercase tracking-widest text-copy-accent">{label}</span>
+    <div className={`flex items-center justify-center bg-gradient-to-br from-slate-200 to-slate-100 text-center ${className}`}>
+      <span className="px-3 font-mono text-[10px] uppercase tracking-widest text-[#2563EB]">{label}</span>
     </div>
   );
 }
@@ -107,7 +107,7 @@ function Video({ file, youtube, label, className = '' }) {
     return (
       <div className={`relative aspect-video w-full ${className}`}>
         <Placeholder label={label} className="h-full w-full" />
-        <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-600 text-2xl text-white shadow-xl shadow-brand-600/40">▶</span>
+        <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#2563EB] text-2xl text-white shadow-xl shadow-[#3B82F6]/40 ring-4 ring-white/20">▶</span>
       </div>
     );
   }
@@ -150,11 +150,11 @@ function SectionTitle({ id, kicker, title, sub, light = false }) {
     <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
       <div id={id} className="scroll-mt-24" />
       <Reveal y={16}>
-        <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${light ? 'bg-white/10 text-brand-200' : 'bg-brand-50 text-copy-accent'}`}>{kicker}</span>
+        <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${light ? 'bg-white/10 text-[#F4F4F5]' : 'bg-[#F4F4F5] text-[#2563EB]'}`}>{kicker}</span>
       </Reveal>
       <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-        className="mx-auto mt-2 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-brand-400 to-brand-600" />
-      <h2 className={`mt-3 text-xl font-bold leading-[1.2] tracking-tight sm:text-2xl md:text-3xl lg:text-4xl ${light ? 'text-white' : 'text-copy-heading'}`}>
+        className="mx-auto mt-2 h-1 w-14 origin-center rounded-full bg-gradient-to-r from-[#3B82F6] to-[#22D3EE]" />
+      <h2 className={`mt-3 text-[32px] font-bold leading-[1.2] tracking-tight md:text-[36px] ${light ? 'text-white' : 'text-[#18181B]'}`}>
         {words ? words.map((w, i) => (
           <span key={i} className="mr-[0.25em] inline-block">
             {w}
@@ -163,13 +163,13 @@ function SectionTitle({ id, kicker, title, sub, light = false }) {
           <span className="inline-block">{title}</span>
         )}
       </h2>
-      {sub && <Reveal delay={0.2} y={16}><p className={`mt-4 text-sm sm:text-base md:text-lg ${light ? 'text-brand-100/80' : 'text-copy-secondary'}`}>{sub}</p></Reveal>}
+      {sub && <Reveal delay={0.2} y={16}><p className={`mt-4 text-sm sm:text-base md:text-lg ${light ? 'text-[#F4F4F5]' : 'text-[#52525B]'}`}>{sub}</p></Reveal>}
     </div>
   );
 }
 
 const Card = ({ className = '', children }) => (
-  <div className={`rounded-3xl border border-brand-100 bg-white shadow-[0_8px_30px_-12px_rgb(var(--brand-800)_/_0.18)] ${className}`}>{children}</div>
+  <div className={`rounded-3xl border border-[#E4E4E7] bg-white shadow-[0_8px_30px_-12px_rgba(24,24,27,0.14)] ${className}`}>{children}</div>
 );
 
 /* ---------- header ---------- */
@@ -208,8 +208,8 @@ function Header() {
 
   const solid = scrolled || open;
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? 'bg-white/90 shadow-sm shadow-brand-900/5 backdrop-blur-xl' : 'brand-on-dark bg-transparent'}`}>
-      <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-brand-400 to-brand-ocean" />
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? 'bg-white/90 shadow-sm shadow-[#18181B]/5 backdrop-blur-xl' : 'bg-transparent'}`}>
+      <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#3B82F6] to-[#22D3EE]" />
       <div className={`${WRAP} flex h-[68px] items-center justify-between`}>
         <a href="#top" className="flex items-center gap-2.5">
           <img
@@ -221,18 +221,18 @@ function Header() {
         <nav className="hidden items-center gap-0.5 xl:flex">
           {NAV.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
-              className={`relative rounded-full px-3 py-2 text-sm font-semibold transition-colors ${active === id ? (solid ? 'text-copy-accent' : 'text-white') : solid ? 'text-copy-body hover:text-copy-accent' : 'text-white hover:bg-white/5'}`}>
-              {active === id && <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-brand-50' : 'bg-white/5'}`} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+              className={`relative rounded-full px-3 py-2 text-sm font-semibold transition-colors ${active === id ? (solid ? 'text-[#2563EB]' : 'text-white') : solid ? 'text-[#52525B] hover:text-[#2563EB]' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}>
+              {active === id && <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-[#EFF6FF]' : 'bg-white/10'}`} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
               {label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href="#contact" className={`hidden rounded-full px-5 py-2.5 text-sm font-bold transition sm:inline-block ${solid ? 'bg-brand-600 text-white hover:bg-brand-700' : 'bg-white text-copy-action hover:bg-brand-50'}`}>
+          <a href="#contact" className={`hidden rounded-full px-5 py-2.5 text-sm font-bold transition sm:inline-block ${solid ? 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]' : 'bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30 hover:bg-[#1D4ED8]'}`}>
             Book a demo
           </a>
           <button type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}
-            className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl xl:hidden ${solid ? 'text-copy-heading' : 'text-white'}`}>
+            className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl xl:hidden ${solid ? 'text-[#18181B]' : 'text-white'}`}>
             {open ? '✕' : '☰'}
           </button>
         </div>
@@ -240,11 +240,11 @@ function Header() {
       <AnimatePresence>
         {open && (
           <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-brand-100 bg-white xl:hidden">
+            className="overflow-hidden border-t border-[#E4E4E7] bg-white xl:hidden">
             <div className="grid grid-cols-2 gap-2 p-4">
               {NAV.map(([id, label]) => (
                 <a key={id} href={`#${id}`} onClick={() => setOpen(false)} aria-current={active === id ? 'location' : undefined}
-                  className={`rounded-xl px-4 py-3 text-sm font-semibold ${active === id ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-900'}`}>{label}</a>
+                  className={`rounded-xl px-4 py-3 text-sm font-semibold ${active === id ? 'bg-brand-600 text-white' : 'bg-[#F4F4F5] text-[#18181B]'}`}>{label}</a>
               ))}
             </div>
           </motion.nav>
@@ -271,12 +271,12 @@ function HeroOverviewCard({ reduceMotion }) {
   }, [amount, visible, reduceMotion]);
 
   return (
-    <div ref={ref} className="min-w-[9.5rem] whitespace-nowrap rounded-xl bg-white px-3 py-2.5 shadow-[0_12px_28px_-12px_rgba(2,6,23,0.55)] ring-1 ring-brand-100">
+    <div ref={ref} className="min-w-[9.5rem] whitespace-nowrap rounded-xl bg-white px-3 py-2.5 shadow-[0_12px_28px_-12px_rgba(32,36,43,0.55)] ring-1 ring-[#E4E4E7]">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium text-copy-body">Monthly overview</span>
-        <span className="rounded bg-brand-50 px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-brand-800">Sample</span>
+        <span className="text-[11px] font-medium text-[#52525B]">Monthly overview</span>
+        <span className="rounded bg-[#F4F4F5] px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#18181B]">Sample</span>
       </div>
-      <div className="mt-1 text-xl font-bold leading-none tracking-tight tabular-nums text-copy-accent">
+      <div className="mt-1 text-xl font-bold leading-none tracking-tight tabular-nums text-[#2563EB]">
         <span className="sr-only">LKR 92,500</span>
         <span aria-hidden="true">LKR {reduceMotion ? '92,500' : <motion.span>{formatted}</motion.span>}</span>
       </div>
@@ -308,27 +308,27 @@ function Hero() {
   };
 
   return (
-    <section id="top" className="relative overflow-hidden bg-[linear-gradient(135deg,var(--tw-gradient-stops))] from-brand-600 via-brand-ocean-strong to-brand-800 pt-[68px] text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_30%,transparent_80%)]" />
-      <motion.div aria-hidden="true" style={{ y: yBlob }} className="pointer-events-none absolute -left-24 top-20 h-[380px] w-[380px] animate-orb rounded-full bg-brand-400/10 blur-[100px] motion-reduce:animate-none" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-60 h-[420px] w-[420px] animate-orb rounded-full bg-brand-400/10 blur-[110px] [animation-delay:-7s] motion-reduce:animate-none" />
+    <section id="top" className="relative overflow-hidden bg-[#18181B] pt-[68px] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(248,250,252,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(248,250,252,.07)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_30%,transparent_80%)]" />
+      <motion.div aria-hidden="true" style={{ y: yBlob }} className="pointer-events-none absolute -left-24 top-20 h-[380px] w-[380px] animate-orb rounded-full bg-[#3B82F6]/20 blur-[100px] motion-reduce:animate-none" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-60 h-[420px] w-[420px] animate-orb rounded-full bg-[#22D3EE]/15 blur-[110px] [animation-delay:-7s] motion-reduce:animate-none" />
 
       <div className={`${WRAP} relative grid items-center gap-10 pb-24 pt-10 md:gap-14 lg:grid-cols-[1fr_1.35fr] lg:pb-36 lg:pt-20`}>
         <div>
-          <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
+          <motion.span {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-[#F4F4F5] backdrop-blur">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22D3EE] opacity-70" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#22D3EE]" /></span>
             Sri Lanka's Modern Financial OS
           </motion.span>
-          <h1 className="mt-5 text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl xl:text-[2.75rem]">
+          <h1 className="mt-5 text-2xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-3xl md:text-4xl xl:text-[45px]">
             {hero.headline.split(' ').map((w, i) => (
               <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.1em] align-bottom">
-                <motion.span className="inline-block" initial={{ y: '115%', rotate: 6 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: EASE }}>{w}</motion.span>
+                <motion.span className={`inline-block ${w === 'month.' ? 'bg-gradient-to-r from-[#3B82F6] to-[#22D3EE] bg-clip-text text-transparent' : ''}`} initial={{ y: '115%', rotate: 6 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: EASE }}>{w}</motion.span>
               </span>
             ))}
           </h1>
-          <motion.p {...rise(0.25)} className="mt-5 max-w-xl text-sm leading-relaxed text-copy-hero-description sm:text-base md:text-lg">{hero.sub}</motion.p>
+          <motion.p {...rise(0.25)} className="mt-5 max-w-xl text-sm leading-relaxed text-[#F4F4F5] sm:text-base md:text-lg">{hero.sub}</motion.p>
           <motion.div {...rise(0.35)} className="mt-5 flex min-h-10 flex-wrap items-center gap-x-3 gap-y-0 text-sm font-bold sm:text-base md:text-lg">
-            <span className="whitespace-nowrap text-copy-hero-description">Built for</span>
+            <span className="whitespace-nowrap text-[#F4F4F5]">Built for</span>
             <span className="relative inline-grid h-10 flex-none overflow-hidden whitespace-nowrap">
               {/* Overlap the sizing copies so the widest phrase sets a stable width. */}
               {ROTATE.map((phrase) => (
@@ -336,23 +336,23 @@ function Hero() {
               ))}
               <AnimatePresence mode="wait">
                 <motion.span key={w} initial={{ y: 28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -28, opacity: 0 }} transition={{ duration: 0.35 }}
-                  className="absolute left-0 top-0 rounded-lg bg-white px-3 py-1 text-copy-accent">{ROTATE[w]}</motion.span>
+                  className="absolute left-0 top-0 rounded-lg border border-[#3B82F6]/30 bg-[#27272A]/90 px-3 py-1 text-white">{ROTATE[w]}</motion.span>
               </AnimatePresence>
             </span>
           </motion.div>
           <motion.div {...rise(0.45)} className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="group animate-glow rounded-full bg-white px-6 py-3 text-sm font-bold text-copy-action sm:px-8 sm:py-4 sm:text-base shadow-xl shadow-brand-950/30 transition hover:-translate-y-0.5 hover:shadow-2xl">
+            <a href="#contact" className="group animate-glow rounded-full bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-xl shadow-[#2563EB]/30 transition hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-2xl sm:px-8 sm:py-4 sm:text-base">
               Book a free demo <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </a>
-            <a href="#features" className="rounded-full border-2 border-white/40 px-6 py-3 text-sm font-bold sm:px-8 sm:py-4 sm:text-base transition hover:bg-white/10">See what it does</a>
+            <a href="#features" className="rounded-full border-2 border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:border-white/50 hover:bg-white/10 sm:px-8 sm:py-4 sm:text-base">See what it does</a>
           </motion.div>
-          <motion.ul {...rise(0.55)} className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-white">
-            {['Free setup & training', 'Works on any device', 'Made in Sri Lanka'].map((t) => <li key={t}><span aria-hidden="true" className="text-copy-hero-highlight">✓</span> {t}</li>)}
+          <motion.ul {...rise(0.55)} className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#F4F4F5]">
+            {['Free setup & training', 'Works on any device', 'Made in Sri Lanka'].map((t) => <li key={t}><span aria-hidden="true" className="text-brand-400">✓</span> {t}</li>)}
           </motion.ul>
         </div>
 
         <motion.div style={reduceMotion ? undefined : { y: yDev }} className="relative isolate min-w-0 pb-10 pt-16 sm:-mx-1 sm:pt-20 md:-mx-2 lg:-ml-8 lg:-mr-4 lg:top-[clamp(-3rem,calc(6svh-6rem),-1.25rem)] min-[1400px]:-mr-10 2xl:-mr-12">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[8%] bottom-10 top-[22%] -z-10 rounded-full bg-brand-400/20 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[8%] bottom-10 top-[22%] -z-10 rounded-full bg-[radial-gradient(circle,#3B82F6_0%,rgba(34,211,238,0.45)_35%,transparent_72%)] opacity-40 blur-3xl" />
           {/* With the existing bezel and screen ratios, this track keeps the phone near 88% of the laptop height. */}
           <div className="relative mx-auto grid w-full max-w-[50rem] items-end gap-6 md:grid-cols-[minmax(0,1fr)_var(--hero-phone-width)] md:gap-4 md:[--hero-phone-width:calc(23.6%+0.72rem)]">
             <motion.div {...showcaseRise(0.25)} className="relative z-10 min-w-0">
@@ -389,11 +389,11 @@ function Clients() {
   const row = [...list, ...list];
   return (
     <section id="customers" data-section="customers" className="scroll-mt-24 bg-white pb-16 pt-6">
-      <div className="text-center text-sm font-bold uppercase tracking-[0.16em] text-copy-secondary">Customer content pending approval</div>
+      <div className="text-center text-sm font-bold uppercase tracking-[0.16em] text-[#52525B]">Customer content pending approval</div>
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-6 hover:[animation-play-state:paused] motion-reduce:animate-none">
           {row.map((c, i) => (
-            <div key={i} className="flex h-20 w-44 items-center justify-center overflow-hidden rounded-2xl border border-brand-100 bg-brand-50/50 p-3 transition hover:-translate-y-1 hover:border-brand-300 hover:bg-white">
+            <div key={i} className="flex h-20 w-44 items-center justify-center overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5] p-3 transition hover:-translate-y-1 hover:border-[#3B82F6]/50 hover:bg-white">
               <Img srcs={c.src} label={c.name} className="h-full w-full object-contain grayscale transition hover:grayscale-0" />
             </div>
           ))}
@@ -418,21 +418,29 @@ function Overview() {
     const t = setInterval(() => setStep((s) => (s + 1) % 3), 3200);
     return () => clearInterval(t);
   }, [step]);
-  const ring = (n) => (step === n ? 'border-brand-500 shadow-[0_0_0_4px_rgb(var(--brand-600)_/_0.15)]' : 'border-brand-100');
+  const ring = (n) => (step === n ? 'border-[#2563EB] shadow-[0_0_0_4px_rgba(37,99,235,0.15)]' : 'border-[#E4E4E7]');
 
   return (
-    <section data-section="overview" className={`${WRAP} py-14 md:py-20`}>
-      <SectionTitle id="overview" kicker="Overview" title={<>One financial workspace for your <span className="text-copy-accent">personal and business life.</span></>}
+    <section data-section="overview" className="relative overflow-hidden bg-[#F4F4F5] py-14 md:py-20">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#3B82F6]/10 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-20 h-96 w-96 rounded-full bg-[#22D3EE]/10 blur-3xl" />
+      <div className={WRAP}>
+      <SectionTitle id="overview" kicker="Overview" title={<>One financial workspace for your <span className="text-[#2563EB]">personal and business life.</span></>}
         sub="Fintarg brings everyday financial management into one connected platform. Track income and expenses, monitor your cashflow, manage salary and business finances, set financial goals, and organize important records through a digital workspace designed for Sri Lanka." />
 
       <div className="mb-16 grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map(([e, n, l], i) => (
           <Reveal key={l} delay={i * 0.08}>
             <Tilt className="h-full">
-            <div className="group h-full rounded-3xl bg-gradient-to-br from-brand-600 to-brand-800 p-4 text-white shadow-xl shadow-brand-600/20 transition hover:-translate-y-1.5 md:p-6">
+            <div className={`group h-full rounded-3xl border p-4 shadow-xl transition hover:-translate-y-1.5 md:p-6 ${
+              i % 4 === 0 ? 'border-[#2563EB]/30 bg-gradient-to-br from-[#2563EB]/10 to-white text-[#18181B] shadow-[#2563EB]/10' :
+              i % 4 === 1 ? 'border-[#22D3EE]/30 bg-gradient-to-br from-[#22D3EE]/10 to-white text-[#18181B] shadow-[#22D3EE]/10' :
+              i % 4 === 2 ? 'border-[#3B82F6]/30 bg-gradient-to-br from-[#3B82F6]/10 to-white text-[#18181B] shadow-[#3B82F6]/10' :
+              'border-[#3B82F6]/30 bg-gradient-to-br from-[#3B82F6]/10 to-white text-[#18181B] shadow-[#3B82F6]/10'
+            }`}>
               <div className="text-2xl transition md:text-3xl group-hover:scale-110" style={{ fontFamily: "'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif" }}>{e}</div>
               <div className="mt-3 text-2xl font-bold tracking-tight md:text-4xl">{/^\d/.test(String(n)) ? <Counter value={n} /> : n}</div>
-              <div className="mt-1 text-sm text-white">{l}</div>
+              <div className="mt-1 text-sm text-[#52525B]">{l}</div>
             </div>
             </Tilt>
           </Reveal>
@@ -442,20 +450,20 @@ function Overview() {
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <Card className="h-full p-6 md:p-8">
-            <h3 className="mb-5 text-xl font-bold md:text-2xl">Manage your finances in 3 steps</h3>
+            <h3 className="mb-5 text-[20px] font-semibold text-[#18181B]">Manage your finances in 3 steps</h3>
             <div className="space-y-3">
               {steps.map(([e, t, d], i) => (
                 <button type="button" key={t} onClick={() => setStep(i)}
-                  className={`relative block w-full overflow-hidden rounded-2xl border-2 p-4 text-left transition ${step === i ? 'border-brand-500 bg-brand-50' : 'border-brand-100 hover:bg-brand-50/50'}`}>
+                  className={`relative block w-full overflow-hidden rounded-2xl border-2 p-4 text-left transition ${step === i ? 'border-[#2563EB] bg-[#F4F4F5]' : 'border-[#E4E4E7] hover:bg-[#F4F4F5]'}`}>
                   <span className="flex gap-4">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-2xl shadow-sm">{e}</span>
                     <span>
-                      <span className="block text-xs font-bold tracking-widest text-copy-accent">STEP {i + 1}</span>
-                      <span className="block font-bold text-copy-heading">{t}</span>
-                      <span className="block text-sm text-copy-secondary">{d}</span>
+                      <span className="block text-xs font-bold tracking-widest text-[#2563EB]">STEP {i + 1}</span>
+                      <span className="block font-bold text-[#18181B]">{t}</span>
+                      <span className="block text-sm text-[#52525B]">{d}</span>
                     </span>
                   </span>
-                  {step === i && <motion.span key={step} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 3.2, ease: 'linear' }} className="absolute bottom-0 left-0 h-1 bg-brand-500" />}
+                  {step === i && <motion.span key={step} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 3.2, ease: 'linear' }} className="absolute bottom-0 left-0 h-1 bg-[#2563EB]" />}
                 </button>
               ))}
             </div>
@@ -463,21 +471,21 @@ function Overview() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-[0_8px_30px_-12px_rgb(var(--brand-800)_/_0.25)]">
-            <div className="flex items-center justify-between bg-gradient-to-r from-brand-700 to-brand-900 px-6 py-4 text-white">
+          <div className="overflow-hidden rounded-3xl border border-[#E4E4E7] bg-white shadow-[0_8px_30px_-12px_rgb(var(--brand-800)_/_0.25)]">
+            <div className="flex items-center justify-between bg-gradient-to-r from-[#18181B] via-[#27272A] to-[#2563EB] px-6 py-4 text-white">
               <div>
-                <div className="text-[11px] font-semibold tracking-widest text-brand-200">FINANCIAL OVERVIEW</div>
+                <div className="text-[11px] font-semibold tracking-widest text-[#F4F4F5]">FINANCIAL OVERVIEW</div>
                 <div className="font-bold">Fintarg Monthly Workspace</div>
               </div>
               <span className="rounded-full bg-white/15 px-3 py-1 text-xs">Current month</span>
             </div>
             <div className="grid gap-4 p-4 md:grid-cols-[1.3fr_1fr]">
               <div className={`rounded-2xl border-2 p-4 transition ${ring(0)}`}>
-                <div className="text-[11px] font-semibold tracking-widest text-copy-secondary">RECORD</div>
+                <div className="text-[11px] font-semibold tracking-widest text-[#52525B]">RECORD</div>
                 <div className="mb-3 font-bold">Financial ledger</div>
                 {[['Salary income', 'Income', '185,000'], ['Living costs', 'Expenses', '72,500'], ['Goal contribution', 'Savings', '20,000']].map(([n, s, p]) => (
-                  <div key={n} className="mb-2 flex items-center justify-between rounded-xl bg-brand-50/70 px-3 py-2.5">
-                    <div><div className="text-sm font-semibold">{n}</div><div className="text-[11px] text-copy-body">{s}</div></div>
+                  <div key={n} className="mb-2 flex items-center justify-between rounded-xl bg-[#F1F5F9] px-3 py-2.5">
+                    <div><div className="text-sm font-semibold">{n}</div><div className="text-[11px] text-[#52525B]">{s}</div></div>
                     <div className="text-sm font-bold">LKR {p}</div>
                   </div>
                 ))}
@@ -486,20 +494,21 @@ function Overview() {
                 <div className={`rounded-2xl border-2 p-4 text-sm transition ${ring(1)}`}>
                   <div className="mb-2 font-bold">Understand</div>
                   {[['Income', '185,000'], ['Expenses', '72,500'], ['Savings', '20,000']].map(([k, v]) => (
-                    <div key={k} className="flex justify-between py-1 text-copy-secondary"><span>{k}</span><span>LKR {v}</span></div>
+                    <div key={k} className="flex justify-between py-1 text-[#52525B]"><span>{k}</span><span>LKR {v}</span></div>
                   ))}
-                  <div className="mt-2 flex justify-between border-t border-brand-100 pt-2 font-bold"><span>Available</span><span className="text-lg text-copy-accent">LKR 92,500</span></div>
+                  <div className="mt-2 flex justify-between border-t border-[#E4E4E7] pt-2 font-bold"><span>Available</span><span className="text-lg text-[#2563EB]">LKR 92,500</span></div>
                 </div>
                 <div className={`rounded-2xl border-2 p-4 text-sm transition ${ring(2)}`}>
                   <div className="mb-2 font-bold">Plan</div>
-                  <div className="mb-2 rounded-xl bg-emerald-50 px-3 py-2 font-medium text-emerald-700">Savings goal contribution on track</div>
-                  <div className="flex justify-between py-1 text-copy-secondary"><span>Upcoming payments</span><span>Organized</span></div>
-                  <div className="flex justify-between py-1 text-copy-secondary"><span>Cashflow</span><span>Forecast</span></div>
+                  <div className="mb-2 rounded-xl bg-[#22D3EE]/10 px-3 py-2 font-medium text-[#0369A1]">Savings goal contribution on track</div>
+                  <div className="flex justify-between py-1 text-[#52525B]"><span>Upcoming payments</span><span>Organized</span></div>
+                  <div className="flex justify-between py-1 text-[#52525B]"><span>Cashflow</span><span>Forecast</span></div>
                 </div>
               </div>
             </div>
           </div>
         </Reveal>
+      </div>
       </div>
     </section>
   );
@@ -515,18 +524,18 @@ function Features() {
   if (!role) return null;
 
   return (
-    <section data-section="features" className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white py-14 md:py-20">
-      <Blob className="-left-24 top-40 h-80 w-80 bg-brand-200/40" />
+    <section data-section="features" className="relative overflow-hidden bg-white py-14 md:py-20">
+      <Blob className="-left-24 top-40 h-80 w-80 bg-[#3B82F6]/10" />
       <div className={`${WRAP} relative`}>
         <SectionTitle id="features" kicker="Features by workspace" title="A workspace for every financial responsibility"
           sub="Choose a workspace to explore its tools step by step on PC, tablet, and mobile." />
 
-        <div className="sticky top-[68px] z-30 -mx-4 mb-8 overflow-x-auto bg-brand-50/80 px-4 py-3 backdrop-blur lg:static lg:bg-transparent lg:backdrop-blur-none">
+        <div className="sticky top-[68px] z-30 -mx-4 mb-8 overflow-x-auto bg-[#F4F4F5]/90 px-4 py-3 backdrop-blur lg:static lg:bg-transparent lg:backdrop-blur-none">
           <div className="mx-auto flex w-max gap-2 rounded-full bg-white p-1.5 shadow-md shadow-brand-900/5">
             {roles.map((r) => (
               <button type="button" key={r.id} onClick={() => setRoleId(r.id)}
-                className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${role.id === r.id ? 'text-white' : 'text-copy-body hover:text-copy-accent'}`}>
-                {role.id === r.id && <motion.span layoutId="role-pill" className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 shadow-lg shadow-brand-600/30" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+                className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${role.id === r.id ? 'text-white' : 'text-[#52525B] hover:text-[#2563EB]'}`}>
+                {role.id === r.id && <motion.span layoutId="role-pill" className="absolute inset-0 rounded-full bg-[#2563EB] shadow-lg shadow-[#2563EB]/30" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
                 <span className="relative">{r.emoji} {r.name}</span>
               </button>
             ))}
@@ -535,13 +544,13 @@ function Features() {
 
         <AnimatePresence mode="wait">
           <motion.p key={role.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="mx-auto mb-6 max-w-2xl text-center text-base font-semibold text-copy-body md:text-xl">{role.emoji} {role.intro}</motion.p>
+            className="mx-auto mb-6 max-w-2xl text-center text-base font-semibold text-[#52525B] md:text-xl">{role.emoji} {role.intro}</motion.p>
         </AnimatePresence>
 
         <div className="mb-10 flex scroll-mt-24 justify-center gap-2">
           {[['pc', '💻', 'PC'], ['tab', '📟', 'Tablet'], ['mobile', '📱', 'Mobile']].map(([d, e, l]) => (
             <button type="button" key={d} onClick={() => setDevice(d)}
-              className={`rounded-xl px-4 py-2 text-sm font-bold transition ${device === d ? 'bg-brand-950 text-white shadow-lg' : 'border border-brand-100 bg-white text-copy-body hover:border-brand-300'}`}>
+              className={`rounded-xl px-4 py-2 text-sm font-bold transition ${device === d ? 'border border-[#3B82F6]/40 bg-[#2563EB] text-white shadow-lg shadow-[#3B82F6]/20' : 'border border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#2563EB] hover:text-[#2563EB]'}`}>
               {e} {l}
             </button>
           ))}
@@ -553,21 +562,21 @@ function Features() {
             return (
               <motion.div
                 key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
-                <Card className="grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2">
+                <Card className={`grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2 ${idx % 3 === 0 ? 'border-[#2563EB]/20 hover:border-[#2563EB]/50' : idx % 3 === 1 ? 'border-[#22D3EE]/20 hover:border-[#22D3EE]/50' : 'border-[#3B82F6]/20 hover:border-[#3B82F6]/50'} hover:shadow-xl`}>
                   <div className={idx % 2 ? 'lg:order-2' : ''}>
-                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-100 to-brand-50 text-4xl">{m.emoji}</div>
-                    <h3 className="text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">{m.title}</h3>
-                    <p className="mt-2 text-sm text-copy-body sm:text-base md:text-lg">{m.desc}</p>
+                    <div className={`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl text-4xl ${idx % 3 === 0 ? 'bg-[#2563EB]/10' : idx % 3 === 1 ? 'bg-[#22D3EE]/10' : 'bg-[#3B82F6]/10'}`}>{m.emoji}</div>
+                    <h3 className="text-[20px] font-semibold tracking-tight text-[#18181B]">{m.title}</h3>
+                    <p className="mt-2 text-sm text-[#52525B] sm:text-base md:text-lg">{m.desc}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {m.subtopics.map((s) => <span key={s} className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-copy-accent sm:text-xs">✓ {s}</span>)}
+                      {m.subtopics.map((s) => <span key={s} className="rounded-full bg-[#F4F4F5] px-2.5 py-1 text-[11px] font-semibold text-[#2563EB] sm:text-xs">✓ {s}</span>)}
                     </div>
                     <div className="mt-7">
-                      <div className="mb-3 text-xs font-bold uppercase tracking-widest text-copy-secondary">How to use</div>
-                      <ol className="relative space-y-4 border-l-2 border-brand-100 pl-6">
+                      <div className="mb-3 text-xs font-bold uppercase tracking-widest text-[#52525B]">How to use</div>
+                      <ol className="relative space-y-4 border-l-2 border-[#E4E4E7] pl-6">
                         {m.steps.map((s, i) => (
                           <motion.li key={s} initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.15, duration: 0.5 }} className="relative">
-                            <span className="absolute -left-[37px] flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white ring-4 ring-white">{i + 1}</span>
-                            <span className="text-sm text-copy-body sm:text-base">{s}</span>
+                            <span className="absolute -left-[37px] flex h-7 w-7 items-center justify-center rounded-full bg-[#2563EB] text-sm font-bold text-white ring-4 ring-white">{i + 1}</span>
+                            <span className="text-sm text-[#52525B] sm:text-base">{s}</span>
                           </motion.li>
                         ))}
                       </ol>
@@ -598,23 +607,24 @@ function Videos() {
   const added = useKind('video');
   const videos = added.length ? added : VIDEOS;
   return (
-    <section data-section="videos" className={`${WRAP} py-14 md:py-20`}>
+    <section data-section="videos" className="bg-[#F4F4F5] py-14 md:py-20">
+      <div className={WRAP}>
       <SectionTitle id="videos" kicker="Feature videos" title="Watch it work, one feature at a time" />
       <div className="space-y-8">
         {videos.map((v, idx) => (
           <Reveal key={v.id ?? v.title}>
-            <Card className="grid items-center gap-8 overflow-hidden p-5 md:p-8 lg:grid-cols-[1.4fr_1fr]">
+            <Card className={`grid items-center gap-8 overflow-hidden p-5 md:p-8 lg:grid-cols-[1.4fr_1fr] ${idx % 3 === 0 ? 'border-[#2563EB]/20 bg-[#F8FCFC]' : idx % 3 === 1 ? 'border-[#22D3EE]/20 bg-[#F8FBFF]' : 'border-[#3B82F6]/20 bg-[#FAFAFF]'}`}>
               <div className={`overflow-hidden rounded-2xl shadow-xl shadow-brand-900/10 ${idx % 2 ? 'lg:order-2' : ''}`}>
                 <Video file={v.file} youtube={v.youtube} label={v.title} />
               </div>
               <div>
-                <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold tracking-widest text-copy-accent">VIDEO {idx + 1}</span>
-                <h3 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">{v.title}</h3>
+                <span className="rounded-full bg-[#F4F4F5] px-3 py-1 text-xs font-bold tracking-widest text-[#2563EB]">VIDEO {idx + 1}</span>
+                <h3 className="mt-3 text-[20px] font-semibold tracking-tight text-[#18181B]">{v.title}</h3>
                 <div className="mt-5 space-y-3">
                   {v.steps.map((s, i) => (
-                    <div key={s} className="flex items-start gap-3 rounded-2xl bg-brand-50/70 p-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">{i + 1}</span>
-                      <span className="pt-0.5 text-sm text-copy-body sm:text-base">{s}</span>
+                    <div key={s} className="flex items-start gap-3 rounded-2xl bg-white/80 p-3">
+                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${i % 3 === 0 ? 'bg-[#2563EB]' : i % 3 === 1 ? 'bg-[#22D3EE]' : 'bg-[#3B82F6]'}`}>{i + 1}</span>
+                      <span className="pt-0.5 text-sm text-[#52525B] sm:text-base">{s}</span>
                     </div>
                   ))}
                 </div>
@@ -622,6 +632,7 @@ function Videos() {
             </Card>
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -636,13 +647,14 @@ function Pricing() {
   const price = (p) => (p[cur] == null ? 'Custom' : cur === 'lkr' ? `LKR ${p.lkr.toLocaleString()}` : `${p.usd} USDT`);
 
   return (
-    <section data-section="pricing" className="relative overflow-hidden bg-brand-100/70 py-24 text-copy-heading">
+    <section data-section="pricing" className="relative overflow-hidden bg-[#18181B] py-24 text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-28 top-16 h-96 w-96 rounded-full bg-[#3B82F6]/15 blur-3xl" />
       <div className={`${WRAP} relative`}>
-        <SectionTitle id="pricing" kicker="Pricing" title="Fintarg pricing pending confirmation" />
+        <SectionTitle id="pricing" kicker="Pricing" title="Fintarg pricing pending confirmation" light />
         <div className="-mt-6 mb-12 flex justify-center">
-          <div className="relative inline-flex rounded-full bg-slate-100 p-1">
+          <div className="relative inline-flex rounded-full border border-white/10 bg-[#18181B]/80 p-1 backdrop-blur">
             {[['lkr', 'LKR'], ['usd', 'USDT']].map(([c, l]) => (
-              <button type="button" key={c} onClick={() => setCur(c)} className={`relative rounded-full px-7 py-2 text-sm font-bold transition-colors ${cur === c ? 'text-brand-800' : 'text-copy-secondary'}`}>
+              <button type="button" key={c} onClick={() => setCur(c)} className={`relative rounded-full px-7 py-2 text-sm font-semibold transition-colors ${cur === c ? 'text-[#18181B]' : 'text-[#F4F4F5]'}`}>
                 {cur === c && <motion.span layoutId="cur-pill" className="absolute inset-0 rounded-full bg-white shadow-sm" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                 <span className="relative">{l}</span>
               </button>
@@ -653,23 +665,23 @@ function Pricing() {
         <div className="grid gap-6 pt-4 md:grid-cols-2 lg:grid-cols-4">
           {plans.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
-              <div className={`relative flex h-full flex-col rounded-3xl border bg-white p-7 transition hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-900/10 ${p.popular ? 'border-brand-500 shadow-[0_20px_60px_-10px_rgb(var(--brand-400)_/_0.3)] lg:-mt-4 lg:pb-11' : 'border-slate-200 shadow-sm'}`}>
-                {p.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-600 to-brand-800 px-4 py-1 text-xs font-bold tracking-wide text-white">⭐ MOST POPULAR</span>}
+              <div className={`relative flex h-full flex-col rounded-3xl border bg-white p-7 transition hover:-translate-y-2 ${p.popular ? 'border-transparent bg-[linear-gradient(white,white)_padding-box,linear-gradient(135deg,#2563EB,#22D3EE,#3B82F6)_border-box] shadow-[0_24px_70px_-18px_rgba(59,130,246,0.45)] lg:-mt-4 lg:pb-11' : `shadow-sm ${i % 3 === 0 ? 'border-[#2563EB]/25 hover:border-[#2563EB]/60' : i % 3 === 1 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60' : 'border-[#3B82F6]/25 hover:border-[#3B82F6]/60'} hover:shadow-xl`}`}>
+                {p.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#2563EB] px-4 py-1 text-xs font-bold tracking-wide text-white shadow-lg shadow-[#3B82F6]/20">⭐ MOST POPULAR</span>}
                 <div className="text-3xl">{p.emoji}</div>
-                <h3 className="mt-2 text-xl font-bold md:text-2xl">{p.name}</h3>
-                <p className="text-sm text-copy-secondary">{p.for}</p>
+                <h3 className="mt-2 text-[20px] font-semibold text-[#18181B]">{p.name}</h3>
+                <p className="text-sm text-[#52525B]">{p.for}</p>
                 <div className="mt-5 min-h-[40px]">
                   <AnimatePresence mode="wait">
-                    <motion.div key={cur} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -24, opacity: 0 }} transition={{ duration: 0.25 }} className="text-2xl font-bold tracking-tight text-copy-accent md:text-3xl">{price(p)}</motion.div>
+                    <motion.div key={cur} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -24, opacity: 0 }} transition={{ duration: 0.25 }} className="text-2xl font-bold tracking-tight text-[#2563EB] md:text-3xl">{price(p)}</motion.div>
                   </AnimatePresence>
                 </div>
-                {p[cur] != null && <div className="text-sm text-copy-secondary">per month</div>}
-                <ul className="mt-6 flex-1 space-y-2.5 text-sm text-copy-body">
+                {p[cur] != null && <div className="text-sm text-[#52525B]">per month</div>}
+                <ul className="mt-6 flex-1 space-y-2.5 text-sm text-[#52525B]">
                   {p.features.map((f) => (
-                    <li key={f} className="flex gap-2.5"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[11px] font-bold text-copy-accent">✓</span>{f}</li>
+                    <li key={f} className="flex gap-2.5"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#22D3EE]/15 text-[11px] font-bold text-[#0369A1]">✓</span>{f}</li>
                   ))}
                 </ul>
-                <a href="#contact" className={`mt-8 rounded-full py-3.5 text-center font-bold transition ${p.popular ? 'bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-lg shadow-brand-600/30 hover:from-brand-700 hover:to-brand-800' : 'border border-brand-200 text-copy-action hover:border-brand-300 hover:bg-brand-50'}`}>
+                <a href="#contact" className={`mt-8 rounded-full py-3.5 text-center font-bold transition ${p.popular ? 'bg-[#2563EB] text-white shadow-lg shadow-[#3B82F6]/30 hover:bg-[#1D4ED8]' : 'border border-[#E4E4E7] text-[#2563EB] hover:border-[#2563EB] hover:bg-[#F4F4F5]'}`}>
                   {p[cur] == null ? '📞 Contact sales' : '🚀 Start free trial'}
                 </a>
               </div>
@@ -677,23 +689,23 @@ function Pricing() {
           ))}
         </div>
 
-        <h3 className="mb-6 mt-16 text-center text-2xl font-bold tracking-tight md:mt-24 md:text-3xl">Compare plans</h3>
+        <h3 className="mb-6 mt-16 text-center text-2xl font-bold tracking-tight text-[#FFFFFF] md:mt-24 md:text-3xl">Compare plans</h3>
         <Reveal>
           <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full min-w-[680px] text-sm">
               <thead>
                 <tr className="bg-slate-50">
                   <th className="p-4 text-left">Feature</th>
-                  {plans.map((p) => <th key={p.id} className={`p-4 ${p.popular ? 'text-copy-accent' : ''}`}>{p.name}</th>)}
+                  {plans.map((p) => <th key={p.id} className={`p-4 ${p.popular ? 'text-[#2563EB]' : ''}`}>{p.name}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {compare.map(([feat, ...vals]) => (
-                  <tr key={feat} className="border-t border-slate-100 transition hover:bg-brand-50/50">
-                    <td className="p-4 text-copy-body">{feat}</td>
+                  <tr key={feat} className="border-t border-slate-100 transition hover:bg-[#F4F4F5]/50">
+                    <td className="p-4 text-[#52525B]">{feat}</td>
                     {vals.map((v, i) => (
                       <td key={i} className="p-4 text-center">
-                        {v === true ? <span className="font-bold text-copy-accent">✓</span> : v === false ? <span className="text-slate-300">—</span> : <span className="font-semibold">{v}</span>}
+                        {v === true ? <span className="font-bold text-[#2563EB]">✓</span> : v === false ? <span className="text-slate-300">—</span> : <span className="font-semibold">{v}</span>}
                       </td>
                     ))}
                   </tr>
@@ -715,38 +727,40 @@ function Feedback() {
   const testimonials = addedT.length ? addedT : TESTIMONIALS;
   const voices = addedV.length ? addedV : VOICE_VIDEOS;
   return (
-    <section data-section="feedback" className={`${WRAP} py-16 md:py-24`}>
+    <section data-section="feedback" className="bg-white py-16 md:py-24">
+      <div className={WRAP}>
       <SectionTitle id="feedback" kicker="Client feedback" title="Verified customer feedback coming soon" />
       <div className="grid gap-6 md:grid-cols-3">
         {testimonials.map((t, i) => (
           <Reveal key={t.id ?? i} delay={i * 0.1}>
-            <Card className="relative h-full overflow-hidden p-7 transition hover:-translate-y-1.5">
-              <span aria-hidden="true" className="absolute -right-2 -top-6 text-[110px] font-black leading-none text-brand-50">”</span>
+            <Card className={`relative h-full overflow-hidden p-7 transition hover:-translate-y-1.5 ${i % 3 === 0 ? 'border-[#2563EB]/20 bg-[#F8FCFC]' : i % 3 === 1 ? 'border-[#22D3EE]/20 bg-[#F8FBFF]' : 'border-[#3B82F6]/20 bg-[#FAFAFF]'}`}>
+              <span aria-hidden="true" className="absolute -right-2 -top-6 text-[110px] font-black leading-none text-[#F4F4F5]">”</span>
               <div className="relative flex items-center gap-2">
                 <span aria-label={t.rating ? `${t.rating} out of 5 stars` : 'Five-star design preview; verified rating pending'} className="text-lg tracking-widest text-amber-400">
                   {'★'.repeat(t.rating || 5)}
                 </span>
-                {!t.rating && <span className="text-[10px] font-bold uppercase tracking-wider text-copy-secondary">Preview</span>}
+                {!t.rating && <span className="text-[10px] font-bold uppercase tracking-wider text-[#52525B]">Preview</span>}
               </div>
-              <p className="relative mt-4 text-sm leading-relaxed text-copy-body sm:text-base md:text-lg">“{t.text}”</p>
+              <p className="relative mt-4 text-sm leading-relaxed text-[#52525B] sm:text-base md:text-lg">“{t.text}”</p>
               <div className="relative mt-6 flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-700 font-bold text-white">{t.name?.[0]}</span>
-                <div><div className="font-bold">{t.name}</div><div className="text-sm text-copy-secondary">{t.shop}</div></div>
+                <span className={`flex h-11 w-11 items-center justify-center rounded-full font-bold text-white ${i % 3 === 0 ? 'bg-gradient-to-br from-[#2563EB] to-[#22D3EE]' : i % 3 === 1 ? 'bg-gradient-to-br from-[#22D3EE] to-[#3B82F6]' : 'bg-gradient-to-br from-[#3B82F6] to-[#22D3EE]'}`}>{t.name?.[0]}</span>
+                <div><div className="font-bold">{t.name}</div><div className="text-sm text-[#52525B]">{t.shop}</div></div>
               </div>
             </Card>
           </Reveal>
         ))}
       </div>
-      <h3 className="mb-8 mt-14 text-center text-2xl font-bold tracking-tight md:mt-20 md:text-3xl">In their own voice</h3>
+      <h3 className="mb-8 mt-14 text-center text-2xl font-bold tracking-tight text-[#18181B] md:mt-20 md:text-3xl">In their own voice</h3>
       <div className="grid gap-6 md:grid-cols-3">
         {voices.map((v, i) => (
           <Reveal key={v.id ?? v.file} delay={i * 0.1}>
-            <Card className="overflow-hidden transition hover:-translate-y-1.5">
+            <Card className={`overflow-hidden transition hover:-translate-y-1.5 ${i % 3 === 0 ? 'border-[#2563EB]/20 bg-[#F8FCFC]' : i % 3 === 1 ? 'border-[#22D3EE]/20 bg-[#F8FBFF]' : 'border-[#3B82F6]/20 bg-[#FAFAFF]'}`}>
               <Video file={v.file} youtube={v.youtube} label={`${v.name} — ${v.shop}`} />
-              <div className="p-4"><div className="font-bold">{v.name}</div><div className="text-sm text-copy-secondary">{v.shop}</div></div>
+              <div className="p-4"><div className="font-bold">{v.name}</div><div className="text-sm text-[#52525B]">{v.shop}</div></div>
             </Card>
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -757,19 +771,19 @@ function Feedback() {
 function WhyUs() {
   const why = useSection('why', WHY_US);
   return (
-    <section className="relative overflow-hidden bg-brand-50 py-16 md:py-24">
-      <Blob className="-left-20 top-10 h-72 w-72 bg-brand-300/30" />
-      <Blob className="-right-20 bottom-0 h-80 w-80 bg-brand-300/30 [animation-delay:-6s]" />
+    <section className="relative overflow-hidden bg-[#F4F4F5] py-16 md:py-24">
+      <Blob className="-left-20 top-10 h-72 w-72 bg-[#22D3EE]/10" />
+      <Blob className="-right-20 bottom-0 h-80 w-80 bg-[#3B82F6]/10 [animation-delay:-6s]" />
       <div className={`${WRAP} relative`}>
         <SectionTitle kicker="Why choose us" title="Why choose Fintarg" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {why.map(([e, t, d], i) => (
             <Reveal key={t} delay={(i % 4) * 0.08}>
               <Tilt className="h-full">
-              <div className="group h-full rounded-3xl border border-brand-100 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-brand-400 hover:shadow-xl hover:shadow-brand-600/15">
-                <div style={{ animationDelay: `-${(i % 4) * 1.2}s` }} className={`flex h-14 w-14 animate-float items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-2xl shadow-lg shadow-brand-600/30 motion-reduce:animate-none ${t === 'Made in Sri Lanka' ? 'text-white' : ''}`}>{e}</div>
-                <h3 className="mt-4 text-base font-bold tracking-tight md:text-xl">{t}</h3>
-                <p className="mt-1.5 text-sm text-copy-body md:text-base">{d}</p>
+              <div className={`group h-full rounded-3xl border bg-white p-6 transition duration-300 hover:-translate-y-2 ${              i % 4 === 0 ? 'border-[#2563EB]/25 hover:border-[#2563EB]/60 hover:shadow-[#2563EB]/15' : i % 4 === 1 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15' : i % 4 === 2 ? 'border-[#22D3EE]/25 hover:border-[#22D3EE]/60 hover:shadow-[#22D3EE]/15' : 'border-[#3B82F6]/25 hover:border-[#3B82F6]/60 hover:shadow-[#3B82F6]/15'} hover:shadow-xl`}>
+                <div style={{ animationDelay: `-${(i % 4) * 1.2}s` }} className={`flex h-14 w-14 animate-float items-center justify-center rounded-2xl text-2xl shadow-lg motion-reduce:animate-none ${i % 4 === 0 ? 'bg-[#2563EB]/12 text-[#2563EB] shadow-[#2563EB]/10' : i % 4 === 1 ? 'bg-[#22D3EE]/12 text-[#0369A1] shadow-[#22D3EE]/10' : i % 4 === 2 ? 'bg-[#22D3EE]/12 text-[#0369A1] shadow-[#22D3EE]/10' : 'bg-[#3B82F6]/12 text-[#2563EB] shadow-[#3B82F6]/10'}`}>{e}</div>
+                <h3 className="mt-4 text-[20px] font-semibold tracking-tight text-[#18181B]">{t}</h3>
+                <p className="mt-1.5 text-sm text-[#52525B] md:text-base">{d}</p>
               </div>
               </Tilt>
             </Reveal>
@@ -804,12 +818,13 @@ function Gallery() {
   }, [zoom]);
 
   return (
-    <section data-section="gallery" className={`${WRAP} py-16 md:py-24`}>
+    <section data-section="gallery" className="bg-white py-16 md:py-24">
+      <div className={WRAP}>
       <SectionTitle id="gallery" kicker="Gallery" title="Fintarg product gallery" />
       <div className="mb-10 flex justify-center gap-2">
         {[['all', '🌟 All'], ['system', '💻 Product'], ['shop', '🏢 Workspaces']].map(([f, l]) => (
-          <button type="button" key={f} onClick={() => setFilter(f)} className={`relative rounded-full px-6 py-2.5 text-sm font-bold transition-colors ${filter === f ? 'text-white' : 'border border-brand-100 bg-white text-copy-body hover:border-brand-300'}`}>
-            {filter === f && <motion.span layoutId="gal-pill" className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 shadow-lg shadow-brand-600/30" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+          <button type="button" key={f} onClick={() => setFilter(f)} className={`relative rounded-full px-6 py-2.5 text-sm font-bold transition-colors ${filter === f ? 'text-white' : 'border border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#2563EB]'}`}>
+            {filter === f && <motion.span layoutId="gal-pill" className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-600 to-[#2563EB] shadow-lg shadow-brand-600/30" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
             <span className="relative">{l}</span>
           </button>
         ))}
@@ -818,9 +833,9 @@ function Gallery() {
         <AnimatePresence mode="popLayout">
           {items.map((g) => (
             <motion.button layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.35 }}
-              type="button" key={g.file} onClick={() => setZoom(g)} className="group relative overflow-hidden rounded-2xl text-left shadow-md shadow-brand-900/10">
+              type="button" key={g.file} onClick={() => setZoom(g)} className="group relative overflow-hidden rounded-2xl border border-[#E4E4E7] text-left shadow-md shadow-[#18181B]/10 transition hover:border-[#22D3EE]/60 hover:shadow-lg">
               <Img srcs={g.src} label={g.label} className="aspect-square w-full transition duration-500 group-hover:scale-110" />
-              <span className="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#18181B]/80 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
               <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3 text-sm font-bold text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">{g.label}</span>
             </motion.button>
           ))}
@@ -829,7 +844,7 @@ function Gallery() {
       <AnimatePresence>
         {zoom && (
           <motion.div role="dialog" aria-label={zoom.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-brand-950/90 p-4 backdrop-blur-sm">
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#18181B]/90 p-4 backdrop-blur-sm">
             <motion.div initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} className="max-h-full max-w-5xl overflow-hidden rounded-2xl bg-white">
               <Img srcs={zoom.src} label={zoom.label} className="max-h-[80vh] w-full object-contain" />
               <div className="p-3 text-center font-bold">{zoom.label}</div>
@@ -837,6 +852,7 @@ function Gallery() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </section>
   );
 }
@@ -963,7 +979,7 @@ function StackIcon({ name }) {
       </svg>
     );
   }
-  return <span aria-hidden="true" className="text-xl font-bold text-copy-secondary">{name.slice(0, 1)}</span>;
+  return <span aria-hidden="true" className="text-xl font-bold text-[#52525B]">{name.slice(0, 1)}</span>;
 }
 
 function WhatsAppMark({ className }) {
@@ -973,21 +989,21 @@ function WhatsAppMark({ className }) {
 function Stack() {
   const stack = useSection('stack', STACK);
   return (
-    <section data-section="stack" className="relative overflow-hidden bg-gradient-to-b from-white to-brand-50 py-16 md:py-24">
-      <Blob className="-right-24 top-0 h-80 w-80 bg-brand-200/40" />
+    <section data-section="stack" className="relative overflow-hidden bg-gradient-to-b from-[#F4F4F5] to-white py-16 md:py-24">
+      <Blob className="-right-24 top-0 h-80 w-80 bg-[#22D3EE]/10" />
       <div className={`${WRAP} relative`}>
         <SectionTitle id="stack" kicker="Tech stack" title="Modern, fast and reliable" sub="The verified technology behind the Fintarg application." />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {stack.map((s, i) => (
             <Reveal key={s.group} delay={i * 0.08}>
               <Tilt className="h-full">
-              <Card className="h-full p-6">
-                <h3 className="mb-4 text-base font-bold text-brand-800 md:text-lg">{s.group}</h3>
+              <Card className={`h-full p-6 ${i % 3 === 0 ? 'border-[#2563EB]/20 hover:border-[#2563EB]/50' : i % 3 === 1 ? 'border-[#22D3EE]/20 hover:border-[#22D3EE]/50' : 'border-[#3B82F6]/20 hover:border-[#3B82F6]/50'} transition hover:-translate-y-1`}>
+                <h3 className="mb-4 text-[20px] font-semibold text-[#2563EB]">{s.group}</h3>
                 <div className="grid grid-cols-2 gap-3">
                   {s.items.map(([, n]) => (
-                    <motion.div whileHover={{ y: -4, scale: 1.04 }} key={n} className="flex cursor-default flex-col items-center gap-1 rounded-2xl bg-brand-50 p-4 text-center">
+                    <motion.div whileHover={{ y: -4, scale: 1.04 }} key={n} className="flex cursor-default flex-col items-center gap-1 rounded-2xl bg-slate-100 p-4 text-center">
                       <StackIcon name={n} />
-                      <span className="text-xs font-bold text-copy-body">{n}</span>
+                      <span className="text-xs font-bold text-[#52525B]">{n}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -1019,14 +1035,15 @@ function About() {
     return { ...w, sources };
   });
   return (
-    <section data-section="about" className={`${WRAP} py-16 md:py-24`}>
+    <section data-section="about" className="bg-white py-16 md:py-24">
+      <div className={WRAP}>
       <SectionTitle id="about" kicker="About us" title={`About ${BRAND.company}`} sub={about.about} />
       <div className="mb-16 grid gap-5 md:grid-cols-3">
         {about.values.map(([e, t, d], i) => (
           <Reveal key={t} delay={i * 0.1}>
-            <div className="h-full rounded-3xl bg-gradient-to-br from-brand-600 to-brand-800 p-7 text-white shadow-xl shadow-brand-600/20 transition hover:-translate-y-1.5">
+            <div className="h-full rounded-3xl bg-[#27272A] p-7 text-white shadow-xl shadow-[#18181B]/20 transition hover:-translate-y-1.5">
               <div className="text-4xl">{e}</div>
-              <h3 className="mt-3 text-xl font-bold md:text-2xl">{t}</h3>
+              <h3 className="mt-3 text-[20px] font-semibold text-[#18181B]">{t}</h3>
               <p className="mt-1.5 text-sm text-white md:text-base">{d}</p>
             </div>
           </Reveal>
@@ -1037,21 +1054,22 @@ function About() {
           <Reveal key={w.name} delay={i * 0.1}>
             <Card className="p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h3 className="text-lg font-bold">🌐 {w.name}</h3>
-                {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="rounded-full bg-brand-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-brand-700">Visit ↗</a>}
+                <h3 className="text-[20px] font-semibold text-[#18181B]">🌐 {w.name}</h3>
+                {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="rounded-full bg-brand-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-[#2563EB]">Visit ↗</a>}
               </div>
-              <div className="overflow-hidden rounded-xl border border-brand-100">
-                <div className="flex gap-1.5 bg-brand-50 px-3 py-2"><span className="h-2.5 w-2.5 rounded-full bg-red-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
+              <div className="overflow-hidden rounded-xl border border-slate-200">
+                <div className="flex gap-1.5 bg-slate-100 px-3 py-2"><span className="h-2.5 w-2.5 rounded-full bg-red-300" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-300" /></div>
                 <Img srcs={w.sources[0]} label={`${w.name} — home`} className="aspect-[16/9] w-full object-contain" />
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 {w.sources.slice(1).map((sources) => (
-                  <Img key={sources.at(-1)} srcs={sources} label={w.name} className="aspect-[16/10] w-full rounded-xl border border-brand-100 object-contain" />
+                  <Img key={sources.at(-1)} srcs={sources} label={w.name} className="aspect-[16/10] w-full rounded-xl border border-[#E4E4E7] object-contain" />
                 ))}
               </div>
             </Card>
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -1073,15 +1091,16 @@ function Contact() {
     setSent(true);
   };
 
-  const input = 'mt-1.5 w-full rounded-xl border-2 border-brand-100 bg-brand-50/40 px-4 py-3 outline-none transition focus:border-brand-500 focus:bg-white focus:shadow-[0_0_0_4px_rgb(var(--brand-600)_/_0.12)]';
+  const input = 'mt-1.5 w-full rounded-xl border-2 border-[#E4E4E7] bg-white px-4 py-3 outline-none transition focus:border-[#2563EB] focus:bg-white focus:shadow-[0_0_0_4px_rgba(13,148,136,0.12)]';
   return (
-    <section data-section="contact" className="bg-gradient-to-b from-brand-50 to-white py-16 md:py-24">
+    <section data-section="contact" className="bg-[#F4F4F5] py-16 md:py-24">
       <div className={`${WRAP} grid gap-8 lg:grid-cols-[1fr_1.3fr]`}>
         <Reveal>
-          <div id="contact" className="relative h-full scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-8 text-white shadow-2xl shadow-brand-700/30 md:p-10">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-300/30 blur-3xl" />
+          <div id="contact" className="relative h-full scroll-mt-24 overflow-hidden rounded-3xl bg-[#18181B] p-8 text-white shadow-2xl shadow-[#18181B]/30 md:p-10">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#3B82F6]/20 blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-[#22D3EE]/15 blur-3xl" />
             <span className="relative inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em]">Contact us</span>
-            <h2 className="relative mt-4 text-xl font-bold leading-tight tracking-tight sm:text-2xl md:text-3xl">Book your free demo</h2>
+            <h2 className="relative mt-4 text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl md:text-3xl">Book your free demo</h2>
             <p className="relative mt-3 text-sm text-white md:text-base">Tell us which Fintarg workspace interests you and we will arrange a product demonstration.</p>
             <div className="relative mt-8 space-y-3">
               {[['WhatsApp', BRAND.phone, `https://wa.me/${BRAND.whatsapp}`], ['Email', BRAND.email, `mailto:${BRAND.email}`], ['Location', BRAND.address, null]].map(([k, v, href]) => (
@@ -1100,9 +1119,9 @@ function Contact() {
             {sent ? (
               <div className="py-16 text-center">
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} className="text-6xl">🎉</motion.div>
-                <h3 className="mt-4 text-2xl font-bold md:text-3xl">Thank you!</h3>
-                <p className="mt-2 text-copy-secondary">Send the WhatsApp message that just opened and our team will reply soon.</p>
-                <button type="button" onClick={() => setSent(false)} className="mt-6 font-bold text-copy-accent">Send another →</button>
+                <h3 className="mt-4 text-2xl font-bold text-[#18181B] md:text-3xl">Thank you!</h3>
+                <p className="mt-2 text-[#52525B]">Send the WhatsApp message that just opened and our team will reply soon.</p>
+                <button type="button" onClick={() => setSent(false)} className="mt-6 font-bold text-[#2563EB]">Send another →</button>
               </div>
             ) : (
               <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
@@ -1114,7 +1133,7 @@ function Contact() {
                   <select name="plan" className={input}>{plans.map((p) => <option key={p.id}>{p.name}</option>)}<option>Not sure yet</option></select>
                 </label>
                 <label className="text-sm font-bold sm:col-span-2">Message *<textarea name="message" required rows={4} maxLength={1000} className={input} /></label>
-                <button className="animate-glow rounded-full bg-gradient-to-r from-brand-600 to-brand-700 py-4 text-base font-bold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:shadow-xl sm:col-span-2">📨 Send message</button>
+                <button className="animate-glow rounded-full bg-[#2563EB] py-4 text-base font-bold text-white shadow-lg shadow-[#3B82F6]/30 transition hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-xl sm:col-span-2">📨 Send message</button>
               </form>
             )}
           </Card>
@@ -1130,7 +1149,7 @@ function Footer() {
   const BRAND = useBrand();
   const roles = useSection('roles', ROLES);
   return (
-    <footer className="brand-on-dark bg-brand-950 text-white">
+    <footer className="brand-on-dark bg-[#18181B] text-white">
       <div className={`${WRAP} grid gap-10 py-16 md:grid-cols-4`}>
         <div>
           <div className="flex items-center gap-2.5">
@@ -1141,7 +1160,7 @@ function Footer() {
         </div>
         <div>
           <h4 className="mb-4 font-bold text-white">Explore</h4>
-          <ul className="grid grid-cols-2 gap-2 text-sm">{NAV.map(([id, l]) => <li key={id}><a href={`#${id}`} className="transition hover:text-white">{l}</a></li>)}</ul>
+          <ul className="grid grid-cols-2 gap-2 text-sm">{NAV.map(([id, l]) => <li key={id}><a href={`#${id}`} className="transition hover:text-[#22D3EE]">{l}</a></li>)}</ul>
         </div>
         <div>
           <h4 className="mb-4 font-bold text-white">Workspaces</h4>
@@ -1150,8 +1169,8 @@ function Footer() {
         <div>
           <h4 className="mb-4 font-bold text-white">Contact</h4>
           <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2"><WhatsAppMark className="h-4 w-4 text-[#25D366]" /><a href={`https://wa.me/${BRAND.whatsapp}`} className="hover:text-white">{BRAND.phone}</a></li>
-            <li>✉️ <a href={`mailto:${BRAND.email}`} className="hover:text-white">{BRAND.email}</a></li>
+            <li className="flex items-center gap-2"><WhatsAppMark className="h-4 w-4 text-[#25D366]" /><a href={`https://wa.me/${BRAND.whatsapp}`} className="hover:text-[#22D3EE]">{BRAND.phone}</a></li>
+            <li>✉️ <a href={`mailto:${BRAND.email}`} className="hover:text-[#22D3EE]">{BRAND.email}</a></li>
             <li>📍 {BRAND.address}</li>
           </ul>
           <img src="/raxwo-logo.png" alt="Raxwo logo" className="mt-8 h-auto w-28 max-w-full object-contain" loading="lazy" />
@@ -1181,7 +1200,7 @@ function FloatingActions() {
       <AnimatePresence>
         {show && (
           <motion.a href="#top" aria-label="Back to top" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl font-bold text-copy-action shadow-lg shadow-brand-900/20 transition hover:-translate-y-1">↑</motion.a>
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl font-bold text-[#2563EB] shadow-lg shadow-brand-900/20 transition hover:-translate-y-1">↑</motion.a>
         )}
       </AnimatePresence>
       <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
@@ -1197,7 +1216,7 @@ export default function Portfolio() {
     <PortfolioProvider>
       <MotionConfig reducedMotion="user">
       {/* The site defaults to a dark theme; this page is light-only, so force light form controls/scrollbars. */}
-      <div className="mobixa-page overflow-x-clip bg-white text-copy-heading" style={{ colorScheme: 'light' }}>
+      <div className="mobixa-page overflow-x-clip bg-white text-[#52525B]" style={{ colorScheme: 'light' }}>
         <Header />
         <Hero />
         <Clients />
