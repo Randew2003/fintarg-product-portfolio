@@ -114,32 +114,46 @@ function Video({ file, youtube, label, className = '' }) {
   return <video className={`aspect-video w-full bg-black ${className}`} src={`/portfolio/videos/${file}`} controls preload="metadata" onError={() => setFailed(true)} />;
 }
 
-function Laptop({ shot, label, showcase = false }) {
+function LaptopMockup({ shot, label, showcase = false, clean = false }) {
   const srcs = useShotSrcs(shot, 'pc');
   return (
-    <div className="mx-auto w-full max-w-2xl">
-      <div className={`rounded-t-2xl ${showcase ? 'bg-gradient-to-br from-[#515966] via-[#303742] to-[#1d242d] p-3 pb-4 ring-1 ring-[#22D3EE]/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_18px_42px_-17px_rgba(2,6,23,0.7)]' : 'border-[10px] border-b-[14px] border-slate-900 bg-slate-900 shadow-2xl shadow-[#18181B]/30'}`}>
-        <Img key={shot + 'pc'} srcs={srcs} label={label} className={`block aspect-[16/10] w-full rounded-md object-contain ${showcase ? 'bg-slate-950 ring-1 ring-slate-950/85' : ''}`} />
+    <div className="mx-auto w-full max-w-2xl [perspective:1200px]">
+      <div className={`relative rounded-[1.15rem] bg-gradient-to-br from-[#d8dde3] via-[#4b5057] to-[#15171b] p-[3px] ${clean ? '' : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.72),0_28px_55px_-24px_rgba(2,6,23,0.78)]'} ${showcase ? 'ring-1 ring-[#22D3EE]/25' : 'ring-1 ring-slate-500/50'}`}>
+        <div className="relative overflow-hidden rounded-[0.95rem] bg-black p-[7px]">
+          <span aria-hidden="true" className="absolute left-1/2 top-[3px] z-10 h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-[#18202b] ring-1 ring-black/80" />
+          <Img key={shot + 'pc'} srcs={srcs} label={label} className="block aspect-[16/10] w-full rounded-[0.55rem] bg-slate-950 object-contain" />
+          {!clean && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[0.55rem] bg-gradient-to-br from-white/10 via-transparent to-black/10" />}
+        </div>
       </div>
-      <div className={`mx-auto h-3 rounded-b-xl bg-gradient-to-b ${showcase ? 'relative left-1/2 w-[104%] -translate-x-1/2 from-slate-100 via-slate-300 to-slate-600 shadow-[0_9px_20px_-6px_rgba(2,6,23,0.6)] before:absolute before:inset-x-[12%] before:-top-0.5 before:h-0.5 before:rounded-t-sm before:bg-slate-950 after:absolute after:inset-x-[43%] after:top-0 after:h-1 after:rounded-b-md after:bg-slate-500/80' : 'w-[108%] -translate-x-[3.7%] from-slate-300 to-slate-400'}`} />
+      <div className={`relative left-1/2 h-[11px] w-[112%] -translate-x-1/2 rounded-b-[70%] bg-gradient-to-b from-[#eef1f4] via-[#8d9299] to-[#34383d] ${clean ? '' : 'shadow-[0_12px_22px_-10px_rgba(2,6,23,0.85)]'}`}>
+        <span aria-hidden="true" className="absolute left-1/2 top-0 h-[3px] w-[18%] -translate-x-1/2 rounded-b-md bg-[#555a60]/80" />
+      </div>
     </div>
   );
 }
 
-function Tablet({ shot, label }) {
+function TabletMockup({ shot, label, clean = false }) {
   const srcs = useShotSrcs(shot, 'tab');
   return (
-    <div className="mx-auto w-full max-w-md rounded-[1.75rem] border-[12px] border-slate-900 bg-slate-900 shadow-2xl shadow-[#18181B]/30">
-      <Img key={shot + 'tab'} srcs={srcs} label={label} className="block aspect-[4/3] w-full rounded-lg" />
+    <div className={`mx-auto w-full max-w-md rounded-[2.2rem] bg-gradient-to-br from-[#e2e5e8] via-[#555b63] to-[#17191d] p-[3px] ${clean ? '' : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_24px_50px_-22px_rgba(2,6,23,0.75)]'} ring-1 ring-slate-500/40`}>
+      <div className="relative rounded-[1.95rem] bg-black p-[10px]">
+        <span aria-hidden="true" className="absolute left-1/2 top-[4px] z-10 h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-[#18202b] ring-1 ring-black/80" />
+        <Img key={shot + 'tab'} srcs={srcs} label={label} className="block aspect-[4/3] w-full rounded-[1.45rem] bg-slate-950 object-contain" />
+      </div>
     </div>
   );
 }
 
-function Phone({ shot, label, className = 'w-52', showcase = false }) {
+function PhoneMockup({ shot, label, className = 'w-52', showcase = false, clean = false, heroFrame = false }) {
   const srcs = useShotSrcs(shot, 'mobile');
   return (
-    <div className={`relative mx-auto rounded-[2.2rem] ${showcase ? 'bg-gradient-to-br from-[#566170] via-[#343d49] to-[#1c232d] p-[9px] ring-1 ring-[#22D3EE]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_21px_34px_-15px_rgba(2,6,23,0.7)]' : 'border-[9px] border-slate-900 bg-slate-900 shadow-2xl shadow-[#18181B]/30'} ${className}`}>
-      <Img key={shot + 'mobile'} srcs={srcs} label={label} className={`block w-full rounded-[1.6rem] object-contain ${showcase ? 'aspect-[9/16] bg-slate-950 ring-1 ring-slate-950/85' : 'aspect-[9/19]'}`} />
+    <div className={`relative mx-auto ${heroFrame ? 'rounded-[2rem]' : 'rounded-[2.65rem]'} bg-gradient-to-br from-[#eef1f4] via-[#737980] to-[#17191d] p-[3px] ${clean ? '' : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.72),0_24px_50px_-20px_rgba(2,6,23,0.82)]'} ring-1 ${showcase ? 'ring-[#22D3EE]/30' : 'ring-slate-500/45'} ${className}`}>
+      <div className={`relative ${heroFrame ? 'rounded-[1.72rem]' : 'rounded-[2.42rem]'} bg-black p-[6px]`}>
+        <span aria-hidden="true" className="absolute left-1/2 top-[9px] z-10 h-[18px] w-[54px] -translate-x-1/2 rounded-full bg-black" />
+        <span aria-hidden="true" className="absolute left-1/2 top-[16px] z-20 h-[5px] w-[5px] translate-x-[17px] rounded-full bg-[#263247] ring-1 ring-black" />
+        <Img key={shot + 'mobile'} srcs={srcs} label={label} className={`block aspect-[9/19.5] w-full ${heroFrame ? 'rounded-[1.45rem]' : 'rounded-[2.05rem]'} bg-slate-950 object-contain`} />
+        {!clean && <span aria-hidden="true" className={`pointer-events-none absolute inset-[6px] ${heroFrame ? 'rounded-[1.45rem]' : 'rounded-[2.05rem]'} bg-gradient-to-br from-white/10 via-transparent to-black/10`} />}
+      </div>
     </div>
   );
 }
@@ -367,7 +381,7 @@ function Hero() {
           </motion.ul>
         </div>
 
-        <motion.div initial={reduceMotion ? undefined : { opacity: 0, y: 44 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.95, ease: EASE }} style={reduceMotion ? { y: yDev } : { y: yDev, rotateX: springTiltX, rotateY: springTiltY, transformPerspective: 1200, transformStyle: 'preserve-3d' }} className="relative isolate min-w-0 pb-10 pt-16 sm:-mx-1 sm:pt-20 md:-mx-2 lg:-ml-8 lg:-mr-4 lg:top-[clamp(-3rem,calc(6svh-6rem),-1.25rem)] min-[1400px]:-mr-10 2xl:-mr-12">
+        <motion.div initial={reduceMotion ? undefined : { opacity: 0, y: 44 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.95, ease: EASE }} style={{ y: yDev }} className="relative isolate min-w-0 pb-10 pt-16 sm:-mx-1 sm:pt-20 md:-mx-2 lg:-ml-8 lg:-mr-4 lg:top-[clamp(-3rem,calc(6svh-6rem),-1.25rem)] min-[1400px]:-mr-10 2xl:-mr-12">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-[8%] bottom-10 top-[22%] -z-10 rounded-full bg-[radial-gradient(circle,#22D3EE_0%,rgba(14,116,144,0.30)_38%,transparent_72%)] opacity-45 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute bottom-2 left-1/2 h-24 w-[86%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,#0E7490_0%,rgba(34,211,238,0.25)_42%,transparent_72%)] blur-2xl" />
           <div aria-hidden="true" className="pointer-events-none absolute bottom-[-2.5rem] left-1/2 h-28 w-[95%] -translate-x-1/2 rounded-[50%] border border-[#22D3EE]/25 bg-gradient-to-b from-[#0E7490]/20 to-transparent shadow-[0_-16px_60px_-20px_rgba(34,211,238,0.7)] [transform-style:preserve-3d] [transform:translateZ(-30px)]" />
@@ -375,9 +389,9 @@ function Hero() {
           {/* With the existing bezel and screen ratios, this track keeps the phone near 88% of the laptop height. */}
           <div className="relative mx-auto grid w-full max-w-[50rem] items-end gap-6 md:grid-cols-[minmax(0,1fr)_var(--hero-phone-width)] md:gap-4 md:[--hero-phone-width:calc(23.6%+0.72rem)]">
             <motion.div {...showcaseRise(0.25)} className="relative z-10 min-w-0">
-              <motion.div {...showcaseDrift(8, 7.2, 1)} className="relative mx-auto w-full max-w-2xl [transform:translateZ(58px)_rotateX(8deg)_rotateY(-12deg)] [transform-style:preserve-3d] md:max-w-[calc(100%+1.25rem)]">
+              <motion.div {...showcaseDrift(8, 7.2, 1)} className="relative mx-auto w-full max-w-2xl [transform:translateZ(58px)] [transform-style:preserve-3d] md:max-w-[calc(100%+1.25rem)]">
                 <div className="pointer-events-none absolute inset-x-8 -bottom-10 h-20 rounded-[50%] bg-black/70 blur-2xl" />
-                <Laptop shot="fintarg-dashboard" label="Fintarg financial dashboard (PC)" showcase />
+                <LaptopMockup shot="fintarg-dashboard" label="Fintarg financial dashboard (PC)" showcase />
                 <div className="pointer-events-none absolute right-0 top-2 translate-x-2 -translate-y-[65%] md:top-0 md:translate-x-[28%] lg:translate-x-2 xl:translate-x-[36%]">
                   <motion.div {...showcaseRise(0.58, 0)}>
                     <motion.div {...showcaseDrift(4, 6.2)}>
@@ -388,9 +402,9 @@ function Hero() {
               </motion.div>
             </motion.div>
             <motion.div {...showcaseRise(0.42)} className="-mt-1 justify-self-center md:mt-0 md:w-full">
-              <motion.div {...showcaseDrift(7, 8.1, 0.7)} className="relative [transform:translateZ(105px)_rotateY(10deg)_rotateX(4deg)] [transform-style:preserve-3d]">
+              <motion.div {...showcaseDrift(7, 8.1, 0.7)} className="relative z-20 [transform:translateZ(105px)_rotateY(10deg)_rotateX(4deg)] [transform-style:preserve-3d]">
                 <div className="pointer-events-none absolute inset-x-2 -bottom-7 h-14 rounded-[50%] bg-black/75 blur-xl" />
-                <Phone shot="fintarg-dashboard" label="Fintarg dashboard (Mobile)" className="w-[8.75rem] md:w-full" showcase />
+                <PhoneMockup shot="fintarg-dashboard" label="Fintarg dashboard (Mobile)" className="w-[7.875rem]" showcase heroFrame />
               </motion.div>
             </motion.div>
           </div>
@@ -583,7 +597,7 @@ function Features() {
             return (
               <motion.div
                 key={`${role.id}-${m.shot}`} initial={{ opacity: 0, x: idx % 2 ? 80 : -80, scale: 0.95 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: EASE }}>
-                <Card className={`grid items-center gap-6 p-4 sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2 ${idx % 3 === 0 ? 'border-[#0E7490]/20 hover:border-[#0E7490]/50' : idx % 3 === 1 ? 'border-[#22D3EE]/20 hover:border-[#22D3EE]/50' : 'border-[#22D3EE]/20 hover:border-[#22D3EE]/50'} hover:shadow-xl`}>
+                <Card className={`grid items-center gap-6 p-4 shadow-none sm:p-6 md:gap-8 md:p-10 lg:grid-cols-2 ${idx % 3 === 0 ? 'border-[#0E7490]/20 hover:border-[#0E7490]/50' : idx % 3 === 1 ? 'border-[#22D3EE]/20 hover:border-[#22D3EE]/50' : 'border-[#22D3EE]/20 hover:border-[#22D3EE]/50'} hover:shadow-none`}>
                   <div className={idx % 2 ? 'lg:order-2' : ''}>
                     <div className={`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl text-4xl ${idx % 3 === 0 ? 'bg-[#0E7490]/10' : idx % 3 === 1 ? 'bg-[#22D3EE]/10' : 'bg-[#22D3EE]/10'}`}>{m.emoji}</div>
                     <h3 className="text-[20px] font-semibold tracking-tight text-[#18181B]">{m.title}</h3>
@@ -606,9 +620,9 @@ function Features() {
                   <div className={`overflow-hidden ${idx % 2 ? 'lg:order-1' : ''}`}>
                     <AnimatePresence mode="wait">
                       <motion.div key={device} initial={{ opacity: 0, scale: 0.94, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.35 }} className="p-3">
-                        {device === 'pc' && <Laptop shot={m.shot} label={`${label} (PC)`} />}
-                        {device === 'tab' && <Tablet shot={m.shot} label={`${label} (Tablet)`} />}
-                        {device === 'mobile' && <Phone shot={m.shot} label={`${label} (Mobile)`} />}
+                        {device === 'pc' && <LaptopMockup shot={m.shot} label={`${label} (PC)`} clean />}
+                        {device === 'tab' && <TabletMockup shot={m.shot} label={`${label} (Tablet)`} clean />}
+                        {device === 'mobile' && <PhoneMockup shot={m.shot} label={`${label} (Mobile)`} clean />}
                       </motion.div>
                     </AnimatePresence>
                   </div>

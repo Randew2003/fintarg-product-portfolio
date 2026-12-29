@@ -3,7 +3,7 @@
  * Proprietary and confidential. Copying, modification, redistribution and commercial use
  * are prohibited without prior written permission. See the LICENSE file in the project root.
  */
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Providers } from "@/components/Providers";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -34,13 +34,20 @@ function PortfolioSectionRoute() {
   const location = useLocation();
   const valid = !section || PORTFOLIO_SECTIONS.has(section);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previous = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     return () => { window.history.scrollRestoration = previous; };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const shouldScrollToSection = location.state?.scrollToSection === true;
+    if (!shouldScrollToSection) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      return undefined;
+    }
+
     const hash = location.hash.slice(1);
     // Wait for the legacy hash redirect before scheduling a scroll.
     if (!valid || hash === "top" || PORTFOLIO_SECTIONS.has(hash)) return;
@@ -50,7 +57,7 @@ function PortfolioSectionRoute() {
       else window.scrollTo({ top: 0, behavior });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [section, location.key, location.hash, valid]);
+  }, [section, location.key, location.hash, location.state, valid]);
 
   if (!valid) return <Navigate to="/" replace />;
   return <Portfolio />;
@@ -80,7 +87,7 @@ export default function App() {
 
       if (!PORTFOLIO_SECTIONS.has(targetId) && targetId !== "top") return;
       event.preventDefault();
-      navigate(targetId === "top" ? "/" : `/${targetId}`);
+      navigate(targetId === "top" ? "/" : `/${targetId}`, { state: { scrollToSection: true } });
     }
 
     document.addEventListener("click", scrollWithoutHash);
