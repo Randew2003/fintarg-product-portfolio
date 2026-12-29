@@ -738,7 +738,7 @@ function Pricing() {
         <h3 className="mb-6 mt-16 text-center text-2xl font-bold tracking-tight text-[#FFFFFF] md:mt-24 md:text-3xl">Compare plans</h3>
         <Reveal>
           <div className="overflow-x-auto rounded-3xl border border-[#DEDAD1] bg-[#FCFBF8] shadow-sm">
-            <table className="w-full min-w-[680px] text-sm">
+            <table className="w-full min-w-[680px] text-sm text-[#27272A]">
               <thead>
                 <tr className="bg-[#ECFEFF]">
                   <th className="p-4 text-left">Feature</th>
