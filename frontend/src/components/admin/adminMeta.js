@@ -12,7 +12,7 @@ export const META = {
   compare: ["Compare table", "The feature-by-feature comparison table under the pricing plans. Type yes, no or any text.", "grid"],
   why: ["Why choose us", "The reasons shown as cards in the Why choose us section.", "check"],
   stack: ["Tech stack", "Technologies and hosting providers, grouped by type.", "grid"],
-  about: ["About Raxwo", "Company description, mission, vision and the two Raxwo website links.", "users"],
+  about: ["About Raxwo", "Company description, mission, vision, website links and editable website previews.", "users"],
   roles: ["Features by role", "Each user role, its features, highlights and the steps to use them.", "content"],
   client: ["Verified clients", "Approved client logos. Until added, the site shows financial workspace highlights.", "users"],
   gallery: ["Gallery media", "Fintarg screenshots grouped by personal, business, planning, or advanced workspace.", "image"],

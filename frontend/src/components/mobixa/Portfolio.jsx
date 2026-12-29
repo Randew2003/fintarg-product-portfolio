@@ -7,8 +7,9 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   BRAND, NAV, STATS, CLIENTS, ROLES, VIDEOS, PLANS, COMPARE, TESTIMONIALS,
-  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO, APP_SCREEN_SLOTS,
+  VOICE_VIDEOS, WHY_US, GALLERY, STACK, RAXWO, HERO,
 } from './portfolioData';
+import { aboutPreviewSources } from './aboutPreviewSlots';
 import { PortfolioProvider, useBrand, useKind, useSection, useShotSrcs } from './adminTools';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -1069,17 +1070,10 @@ function About() {
   const BRAND = useBrand();
   const about = useSection('about', RAXWO);
   const screens = useKind('screen');
-  const websites = about.websites.map((w, i) => {
-    const images = w.images ?? RAXWO.websites[i]?.images ?? [];
-    const official = w.name === RAXWO.websites[0].name && w.url === RAXWO.websites[0].url;
-    const sources = images.map((image, index) => {
-      const local = `/portfolio/raxwo/${image}`;
-      const [shot, device] = official ? (APP_SCREEN_SLOTS[index] ?? []) : [];
-      const screen = screens.find((item) => item.title === shot && item.device === device);
-      return [screen?.imageUrl, local].filter(Boolean);
-    });
-    return { ...w, sources };
-  });
+  const websites = about.websites.map((w, i) => ({
+    ...w,
+    sources: aboutPreviewSources(w, screens, RAXWO.websites[i]?.images ?? []),
+  }));
   return (
     <section data-section="about" className="bg-[#F5F3EE] py-16 md:py-24">
       <div className={WRAP}>

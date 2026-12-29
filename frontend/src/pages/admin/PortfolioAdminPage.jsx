@@ -8,6 +8,7 @@ import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { PortfolioProvider, usePortfolio } from "@/components/mobixa/adminTools";
 import { ContentEditor, SECTIONS } from "@/components/admin/ContentEditor";
+import { AboutWebsitePreviews } from "@/components/admin/AboutWebsitePreviews";
 import { ItemsPanel } from "@/components/admin/ItemsPanel";
 import { GROUPS, META } from "@/components/admin/adminMeta";
 import { Icon, PageHeader, Skeleton } from "@/components/admin/ui";
@@ -139,7 +140,12 @@ function Screen() {
               <p className="mt-0.5 text-sm text-copy-secondary">{desc}</p>
             </div>
           </div>
-          {SECTIONS[tab] ? <ContentEditor key={tab} section={tab} onDirty={setDirty} /> : <ItemsPanel key={tab} kind={tab} />}
+          {SECTIONS[tab] ? (
+            <>
+              <ContentEditor key={tab} section={tab} onDirty={setDirty} />
+              {tab === "about" && <AboutWebsitePreviews />}
+            </>
+          ) : <ItemsPanel key={tab} kind={tab} />}
         </section>
       </div>
       <PreviewDrawer open={preview} onClose={() => setPreview(false)} />
